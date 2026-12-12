@@ -1,15 +1,33 @@
 /* M-1000 — estilos da página inicial
-   Mobile-first, sem dependências externas. Textos em serifada para leitura. */
+   Mobile-first, sem dependências externas. Textos em serifada para leitura.
+   Tema escuro — paleta oficial 60/30/10: carvão (base), rubi (apoio),
+   azul elétrico (destaque/foco), branco gelo (texto). */
 
 :root {
-  --color-bg: #fdfcf9;
-  --color-surface: #ffffff;
-  --color-ink: #1c232e;
-  --color-muted: #4b5563;
-  --color-border: #d9d3c5;
-  --color-accent: #1e40af;
-  --color-accent-hover: #1e3a8a;
-  --color-focus: #92400e;
+  /* Paleta oficial (HEX exatos) */
+  --color-charcoal: #121216;
+  --color-ruby: #B81D33;
+  --color-electric-blue: #00A8FF;
+  --color-ice-white: #F4F4F6;
+
+  /* Matizes derivados da paleta — apenas para superfície, borda,
+     texto secundário e hover; não são novas cores primárias. */
+  --color-ruby-dark: #8F1626;
+  --color-surface-tint: #20151D;
+  --color-muted-tint: #C6C6CF;
+  --color-border-tint: #5E2A3C;
+  --color-accent-hover-tint: #33BBFF;
+
+  /* Tokens semânticos (nomes preservados do tema claro) */
+  --color-bg: var(--color-charcoal);
+  --color-surface: var(--color-surface-tint);
+  --color-ink: var(--color-ice-white);
+  --color-muted: var(--color-muted-tint);
+  --color-border: var(--color-border-tint);
+  --color-accent: var(--color-electric-blue);
+  --color-accent-hover: var(--color-accent-hover-tint);
+  --color-focus: var(--color-electric-blue);
+  color-scheme: dark;
 
   --font-body: Georgia, "Times New Roman", Times, serif;
   --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -87,15 +105,15 @@ a:hover {
   top: -4rem;
   z-index: 10;
   padding: 0.5rem 1rem;
-  background-color: var(--color-ink);
-  color: #ffffff;
+  background-color: var(--color-ruby);
+  color: var(--color-ice-white);
   font-family: var(--font-ui);
   text-decoration: none;
   border-radius: 0 0 0.5rem 0.5rem;
 }
 
 .skip-link:hover {
-  color: #ffffff;
+  color: var(--color-ice-white);
 }
 
 .skip-link:focus {
@@ -107,9 +125,9 @@ a:hover {
   margin-inline: auto;
 }
 
-/* Cabeçalho */
+/* Cabeçalho — filete rubi como apoio (30%) */
 .site-header {
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 3px solid var(--color-ruby);
 }
 
 .header-inner {
@@ -188,19 +206,21 @@ a:hover {
   font-family: var(--font-ui);
 }
 
+/* Botão em rubi (apoio): gelo sobre rubi = 5,86:1 (AA).
+   Azul elétrico não é fundo de botão: gelo sobre azul = 2,38:1 (reprovado). */
 .button {
   display: inline-block;
   padding: 0.6rem 1.25rem;
-  background-color: var(--color-accent);
-  color: #ffffff;
+  background-color: var(--color-ruby);
+  color: var(--color-ice-white);
   font-weight: 600;
   text-decoration: none;
   border-radius: 0.5rem;
 }
 
 .button:hover {
-  background-color: var(--color-accent-hover);
-  color: #ffffff;
+  background-color: var(--color-ruby-dark);
+  color: var(--color-ice-white);
 }
 
 /* Seções */
@@ -242,6 +262,8 @@ a:hover {
   padding: 1.25rem;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
+  /* Filete rubi de apoio (30%) sem fundo rubi de texto corrido */
+  border-top: 3px solid var(--color-ruby);
   border-radius: 0.75rem;
 }
 
