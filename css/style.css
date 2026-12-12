@@ -1,48 +1,38 @@
 /* M-1000 — estilos da página inicial
-   Mobile-first, sem dependências externas.
-   Tema escuro editorial/pôster — paleta oficial 60/30/10: carvão (base),
-   rubi (apoio), azul elétrico (destaque/foco), branco gelo (texto).
-   Referências de clima/layout apenas (sem marcas de terceiros):
-   pôster tipográfico gigante com grafismo central e editorial escuro
-   numerado, com filetes e serifada. */
+   Mobile-first. Única dependência externa: Google Fonts (Playfair Display
+   e Inter), com fontes do sistema como reserva.
+   Tema escuro editorial — paleta: azul marinho (base), cinza oliva
+   (texto de apoio/detalhes), vermelho carmim (destaque) e off-white (texto). */
 
 :root {
   /* Paleta oficial (HEX exatos) */
-  --color-charcoal: #121216;
-  --color-ruby: #B81D33;
-  --color-electric-blue: #00A8FF;
-  --color-ice-white: #F4F4F6;
+  --color-navy: #0F153A;
+  --color-olive: #969286;
+  --color-crimson: #C30C14;
 
-  /* Matizes derivados da paleta — apenas para superfície, borda,
-     texto secundário e hover; não são novas cores primárias. */
-  --color-ruby-dark: #8F1626;
-  --color-surface-tint: #20151D;
-  --color-muted-tint: #C6C6CF;
-  --color-border-tint: #5E2A3C;
-  --color-accent-hover-tint: #33BBFF;
+  /* Derivados da paleta: superfícies, bordas, texto e hover */
+  --color-navy-deep: #090D26;
+  --color-navy-soft: #151C4A;
+  --color-ink: #F3F1EA;
+  --color-muted: #B9B5A9;
+  --color-crimson-dark: #9A0A10;
+  --color-crimson-bright: #E0222B;
+  --color-border: rgba(150, 146, 134, 0.28);
 
-  /* Derivado atmosférico apenas no fundo do hero (glow), nunca como
-     cor de texto: azul-marinho da referência traduzido para o clima. */
-  --color-hero-navy: #0F153A;
-
-  /* Tokens semânticos */
-  --color-bg: var(--color-charcoal);
-  --color-surface: var(--color-surface-tint);
-  --color-ink: var(--color-ice-white);
-  --color-muted: var(--color-muted-tint);
-  --color-border: var(--color-border-tint);
-  --color-accent: var(--color-electric-blue);
-  --color-accent-hover: var(--color-accent-hover-tint);
-  --color-focus: var(--color-electric-blue);
+  --color-bg: var(--color-navy);
+  --color-surface: var(--color-navy-soft);
+  --color-accent: var(--color-crimson);
+  --color-focus: var(--color-ink);
   color-scheme: dark;
 
+  --font-display: "Playfair Display", "Didot", "Bodoni MT", Georgia, "Times New Roman", serif;
   --font-body: Georgia, "Times New Roman", Times, serif;
-  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   --measure: 46rem;
   --measure-wide: 76rem;
   --space-section: clamp(4rem, 11vw, 7rem);
-  --header-height: 3.75rem;
+  --header-height: 4rem;
 }
 
 *,
@@ -67,18 +57,8 @@ body {
 h1,
 h2,
 h3 {
-  line-height: 1.25;
+  line-height: 1.2;
   margin-top: 0;
-}
-
-h1 {
-  font-size: 2.5rem;
-  margin-bottom: 0.75rem;
-}
-
-h2 {
-  font-size: 1.625rem;
-  margin-bottom: 1rem;
 }
 
 h3 {
@@ -92,15 +72,14 @@ p {
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-ink);
   text-underline-offset: 0.18em;
 }
 
 a:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-muted);
 }
 
-/* Foco visível para navegação por teclado (azul elétrico, mantido) */
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
@@ -108,53 +87,48 @@ a:hover {
 }
 
 ::selection {
-  background-color: var(--color-ruby);
-  color: var(--color-ice-white);
+  background-color: var(--color-crimson);
+  color: var(--color-ink);
 }
 
-/* Link de salto para teclado/leitor de tela */
 .skip-link {
   position: absolute;
   left: 1rem;
   top: -4rem;
   z-index: 50;
   padding: 0.5rem 1rem;
-  background-color: var(--color-ruby);
-  color: var(--color-ice-white);
+  background-color: var(--color-crimson);
+  color: var(--color-ink);
   font-family: var(--font-ui);
   text-decoration: none;
   border-radius: 0 0 0.5rem 0.5rem;
 }
 
 .skip-link:hover {
-  color: var(--color-ice-white);
+  color: var(--color-ink);
 }
 
 .skip-link:focus {
   top: 0;
 }
 
-/* Largura ampla para pôster/header/headings; leitura continua em
-   --measure dentro de .section-copy, .lead e .section-intro. */
 .container {
   width: min(100% - 2rem, var(--measure-wide));
   margin-inline: auto;
 }
 
 /* ------------------------------------------------------------------ */
-/* Barra superior mínima (header)                                      */
+/* Cabeçalho                                                           */
 /* ------------------------------------------------------------------ */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 30;
-  background-color: var(--color-charcoal);
-  background-color: color-mix(in srgb, var(--color-charcoal) 92%, transparent);
+  background-color: var(--color-navy);
+  background-color: color-mix(in srgb, var(--color-navy) 88%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
-  /* filete rubi discreto, sem dominar a barra */
-  box-shadow: inset 0 -2px 0 var(--color-ruby);
 }
 
 .header-inner {
@@ -164,50 +138,49 @@ a:hover {
   justify-content: space-between;
   gap: 0.4rem 1.5rem;
   min-height: var(--header-height);
-  padding-block: 0.65rem;
+  padding-block: 0.6rem;
 }
 
 .site-brand {
   margin: 0;
-  font-family: var(--font-ui);
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
 .site-brand a {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   color: var(--color-ink);
   text-decoration: none;
 }
 
-/* losango rubi decorativo da marca */
 .site-brand a::before {
   content: "";
-  width: 0.55em;
-  height: 0.55em;
+  width: 0.4em;
+  height: 0.4em;
   flex: none;
-  background-color: var(--color-ruby);
-  transform: rotate(45deg);
+  border-radius: 50%;
+  background-color: var(--color-crimson);
 }
 
 .site-brand a:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-muted);
 }
 
 .nav-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.4rem;
+  gap: 0.25rem 1.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
   font-family: var(--font-ui);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -216,7 +189,7 @@ a:hover {
   position: relative;
   display: inline-block;
   padding-block: 0.3rem;
-  color: var(--color-ink);
+  color: var(--color-muted);
   text-decoration: none;
 }
 
@@ -226,16 +199,15 @@ a:hover {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2px;
-  background-color: var(--color-accent-hover);
+  height: 1px;
+  background-color: var(--color-crimson-bright);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 180ms ease;
 }
 
 .nav-list a:hover {
-  color: var(--color-accent-hover);
-  text-decoration: none;
+  color: var(--color-ink);
 }
 
 .nav-list a:hover::after,
@@ -243,8 +215,19 @@ a:hover {
   transform: scaleX(1);
 }
 
+.header-tag {
+  display: none;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+}
+
 /* ------------------------------------------------------------------ */
-/* Hero pôster                                                         */
+/* Hero                                                                */
 /* ------------------------------------------------------------------ */
 .hero {
   position: relative;
@@ -252,29 +235,147 @@ a:hover {
   display: flex;
   flex-direction: column;
   min-height: calc(100svh - var(--header-height));
-  background-color: var(--color-bg);
-  /* glow azul-marinho atmosférico + véu rubi quase imperceptível.
-     Nenhuma das duas cores é usada como texto aqui. */
+  background-color: var(--color-navy);
   background-image:
-    radial-gradient(62rem 34rem at 50% 70%, color-mix(in srgb, var(--color-hero-navy) 90%, transparent), transparent 64%),
-    radial-gradient(44rem 22rem at 88% 8%, color-mix(in srgb, var(--color-ruby) 13%, transparent), transparent 62%),
-    radial-gradient(38rem 20rem at 10% 96%, color-mix(in srgb, var(--color-electric-blue) 7%, transparent), transparent 60%);
+    radial-gradient(60rem 36rem at 72% 48%, rgba(29, 39, 102, 0.55), transparent 65%),
+    radial-gradient(40rem 22rem at 8% 100%, rgba(195, 12, 20, 0.12), transparent 62%);
   scroll-margin-top: var(--header-height);
 }
 
-.hero-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: clamp(2rem, 6vh, 4rem) 1.5rem;
+}
+
+.hero-copy {
+  text-align: left;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background-color: var(--color-crimson-bright);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3.75rem, 16vw, 8.5rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.hero-subtitle {
+  margin: clamp(1.25rem, 3vw, 1.75rem) 0 1rem;
+  font-size: clamp(1.4rem, 3.6vw, 2rem);
+  line-height: 1.3;
+}
+
+.hero-subtitle em {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+.hero-subtitle span {
+  color: var(--color-olive);
+}
+
+.lead {
+  max-width: 28rem;
+  margin: 0 0 1.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+  font-family: var(--font-ui);
+}
+
+/* Botão carmim em formato de pílula; texto off-white sobre carmim ≈ 5,9:1 */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.6rem;
+  background-color: var(--color-crimson);
+  color: var(--color-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 0 22px rgba(195, 12, 20, 0.45);
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.button:hover {
+  background-color: var(--color-crimson-dark);
+  color: var(--color-ink);
+  box-shadow: 0 0 28px rgba(195, 12, 20, 0.6);
+}
+
+.text-link {
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-crimson-bright);
+  padding-bottom: 0.15rem;
+}
+
+.text-link:hover {
+  color: var(--color-ink);
+}
+
+/* Ilustração */
+.hero-visual {
+  display: flex;
+  justify-content: center;
   pointer-events: none;
 }
 
-.hero-art__smoke {
-  animation: hero-drift 14s ease-in-out infinite alternate;
+.hero-art {
+  width: min(100%, 34rem);
+  height: auto;
+  animation: hero-float 9s ease-in-out infinite alternate;
 }
 
-@keyframes hero-drift {
+@keyframes hero-float {
   from {
     transform: translateY(6px);
   }
@@ -284,173 +385,7 @@ a:hover {
   }
 }
 
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding-block: clamp(2.5rem, 8vh, 5rem) clamp(2rem, 6vh, 3.5rem);
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem;
-  margin: 0 0 1.25rem;
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-accent-hover);
-}
-
-.eyebrow::before,
-.eyebrow::after {
-  content: "";
-  width: clamp(1.75rem, 8vw, 3.5rem);
-  height: 1px;
-}
-
-.eyebrow::before {
-  background-color: var(--color-ruby);
-}
-
-.eyebrow::after {
-  background-color: var(--color-accent);
-}
-
-/* Título gigante: texto legível em Branco Gelo; rubi/azul entram só
-   como camadas decorativas deslocadas (aria-hidden / pseudo visual),
-   nunca como cor do texto principal. */
-.hero-title-wrap {
-  position: relative;
-  width: fit-content;
-  max-width: 100%;
-  margin-inline: auto;
-  font-family: var(--font-ui);
-  font-size: clamp(2.75rem, 17vw, 13.5rem);
-  font-weight: 900;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.hero-title {
-  position: relative;
-  z-index: 2;
-  margin: 0;
-  font-size: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
-  color: var(--color-ice-white);
-}
-
-.hero-title-ghost {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  font-size: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-  letter-spacing: inherit;
-  pointer-events: none;
-  user-select: none;
-}
-
-.hero-title-ghost--ruby {
-  color: var(--color-ruby);
-  opacity: 0.8;
-  transform: translate(0.045em, 0.045em);
-}
-
-.hero-title-ghost--blue {
-  color: var(--color-electric-blue);
-  opacity: 0.5;
-  transform: translate(-0.045em, -0.03em);
-}
-
-.hero-subtitle {
-  margin: clamp(1.25rem, 4vw, 2rem) 0 1rem;
-  font-size: clamp(1.45rem, 4.5vw, 2.5rem);
-  line-height: 1.25;
-}
-
-.hero-subtitle em {
-  font-family: var(--font-body);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--color-ink);
-}
-
-.hero-subtitle span {
-  color: var(--color-muted);
-}
-
-.lead {
-  max-width: 36rem;
-  margin: 0 auto 1.75rem;
-  font-size: 1.125rem;
-  line-height: 1.7;
-  color: var(--color-muted);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem 1.5rem;
-  margin: 0;
-  font-family: var(--font-ui);
-}
-
-/* Botão em rubi (apoio): gelo sobre rubi = 5,86:1 (AA).
-   Azul elétrico não é fundo de botão: gelo sobre azul = 2,38:1 (reprovado). */
-.button {
-  display: inline-block;
-  padding: 0.7rem 1.4rem;
-  background-color: var(--color-ruby);
-  color: var(--color-ice-white);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-radius: 0.25rem;
-  transition: background-color 180ms ease, color 180ms ease;
-}
-
-.button:hover {
-  background-color: var(--color-ruby-dark);
-  color: var(--color-ice-white);
-}
-
-.text-link {
-  color: var(--color-ink);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-bottom: 2px solid var(--color-ruby);
-  padding-bottom: 0.15rem;
-}
-
-.text-link:hover {
-  color: var(--color-accent-hover);
-  border-bottom-color: var(--color-accent-hover);
-}
-
-/* Microtextos do rodapé do hero + convite de rolagem */
+/* Rodapé do hero */
 .hero-foot {
   position: relative;
   z-index: 1;
@@ -463,31 +398,54 @@ a:hover {
   border-top: 1px solid var(--color-border);
   font-family: var(--font-ui);
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-muted);
+  color: var(--color-olive);
 }
 
 .hero-foot p {
   margin: 0;
 }
 
+.hero-foot__note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.progress {
+  display: block;
+  width: 7.5rem;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--color-border);
+  overflow: hidden;
+}
+
+.progress::before {
+  content: "";
+  display: block;
+  width: 38%;
+  height: 100%;
+  background-color: var(--color-crimson);
+}
+
 .scroll-cue {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--color-ink);
+  color: var(--color-olive);
   text-decoration: none;
 }
 
 .scroll-cue:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-ink);
 }
 
 .scroll-cue__arrow {
   display: inline-block;
-  color: var(--color-accent-hover);
+  color: var(--color-crimson-bright);
   animation: scroll-cue 2s ease-in-out infinite;
 }
 
@@ -503,7 +461,7 @@ a:hover {
 }
 
 /* ------------------------------------------------------------------ */
-/* Seções editoriais numeradas                                         */
+/* Seções editoriais                                                   */
 /* ------------------------------------------------------------------ */
 .section {
   padding-block: var(--space-section);
@@ -523,42 +481,39 @@ a:hover {
   gap: 0.9rem;
   margin: 0 0 0.75rem;
   font-family: var(--font-ui);
-  font-size: 0.8rem;
-  font-weight: 800;
+  font-size: 0.78rem;
+  font-weight: 600;
   letter-spacing: 0.2em;
 }
 
-/* Número em azul hover legível; filete em rubi decorativo à direita.
-   O número é aria-hidden: o nome acessível do heading é só o título. */
 .section-number {
-  color: var(--color-accent-hover);
+  color: var(--color-olive);
 }
 
 .section-kicker::after {
   content: "";
   flex: 1;
   height: 1px;
-  background-color: var(--color-ruby);
-  opacity: 0.75;
+  background-color: var(--color-crimson);
+  opacity: 0.8;
 }
 
 .section-head h2 {
   margin-bottom: 0.5rem;
-  font-family: var(--font-ui);
+  font-family: var(--font-display);
   font-size: clamp(2.25rem, 7vw, 3.75rem);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--color-ink);
 }
 
-/* Acento serifado/itálico nos subtítulos de seção */
 .section-subtitle {
   margin: 0;
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(1.15rem, 3vw, 1.4rem);
+  font-size: clamp(1.1rem, 3vw, 1.35rem);
   line-height: 1.5;
   color: var(--color-muted);
 }
@@ -569,36 +524,39 @@ a:hover {
 
 .section-copy {
   max-width: var(--measure);
+  color: var(--color-muted);
+}
+
+.section-copy strong {
+  color: var(--color-ink);
 }
 
 .section-copy p:last-child {
   margin-bottom: 0;
 }
 
-/* Estado vazio de posts — honesto, editorial */
 .empty-state {
-  position: relative;
   max-width: var(--measure);
   padding: clamp(1.5rem, 5vw, 2.5rem);
   background-color: var(--color-surface);
   border: 1px dashed var(--color-border);
-  border-top: 3px solid var(--color-ruby);
-  border-radius: 0.35rem;
+  border-top: 3px solid var(--color-crimson);
+  border-radius: 0.5rem;
 }
 
 .empty-state__kicker {
   margin-bottom: 0.85rem;
   font-family: var(--font-ui);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-accent-hover);
+  color: var(--color-olive);
 }
 
 .empty-state h3 {
   margin-bottom: 0.75rem;
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-style: italic;
   font-size: clamp(1.6rem, 4vw, 2.1rem);
   font-weight: 400;
@@ -611,7 +569,6 @@ a:hover {
   color: var(--color-muted);
 }
 
-/* Cards de temas */
 .card-grid {
   display: grid;
   gap: 1rem;
@@ -624,9 +581,8 @@ a:hover {
   padding: 1.5rem;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  /* Filete rubi de apoio (30%) sem fundo rubi de texto corrido */
-  border-top: 3px solid var(--color-ruby);
-  border-radius: 0.35rem;
+  border-top: 3px solid var(--color-crimson);
+  border-radius: 0.5rem;
   transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
@@ -635,18 +591,17 @@ a:hover {
   margin-bottom: 1rem;
   font-family: var(--font-ui);
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.2em;
-  color: var(--color-accent-hover);
+  color: var(--color-olive);
 }
 
 .card h3 {
   margin-bottom: 0.6rem;
-  font-family: var(--font-ui);
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   color: var(--color-ink);
 }
 
@@ -658,8 +613,8 @@ a:hover {
 @media (hover: hover) {
   .card:hover {
     transform: translateY(-4px);
-    border-color: var(--color-accent);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 168, 255, 0.25), 0 0 22px rgba(0, 168, 255, 0.14);
+    border-color: var(--color-crimson);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4), 0 0 22px rgba(195, 12, 20, 0.22);
   }
 }
 
@@ -688,18 +643,16 @@ a:hover {
 
 .footer-brand {
   margin: 0 0 0.75rem;
-  font-family: var(--font-ui);
+  font-family: var(--font-display);
   font-size: clamp(2rem, 6vw, 3.25rem);
-  font-weight: 900;
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.03em;
   text-transform: uppercase;
   color: var(--color-ink);
 }
 
-/* ponto rubi decorativo da marca (aria-hidden) */
 .footer-brand__dot {
-  color: var(--color-ruby);
+  color: var(--color-crimson-bright);
 }
 
 .site-footer a {
@@ -710,10 +663,16 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Telas maiores */
+/* ------------------------------------------------------------------ */
+/* Telas maiores                                                       */
+/* ------------------------------------------------------------------ */
 @media (min-width: 40rem) {
   .card-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .header-tag {
+    display: block;
   }
 
   .hero-foot__note--right {
@@ -721,7 +680,18 @@ a:hover {
   }
 }
 
-/* Telas pequenas: microtextos laterais não competem com o título */
+@media (min-width: 56rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .hero-art {
+    width: min(115%, 38rem);
+    margin-right: -2rem;
+  }
+}
+
 @media (max-width: 39.99rem) {
   .hero-foot {
     justify-content: center;
@@ -729,6 +699,7 @@ a:hover {
   }
 
   .hero-foot__note {
+    align-items: center;
     width: 100%;
     order: 2;
   }
@@ -740,15 +711,22 @@ a:hover {
   .scroll-cue {
     order: 1;
   }
+
+  .hero-visual {
+    order: -1;
+  }
+
+  .hero-art {
+    width: min(78%, 20rem);
+  }
 }
 
-/* Movimento reduzido: nenhuma animação decorativa obrigatória */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .hero-art__smoke,
+  .hero-art,
   .scroll-cue__arrow {
     animation: none;
   }
