@@ -1,0 +1,292 @@
+/* M-1000 — estilos da página inicial
+   Mobile-first, sem dependências externas. Textos em serifada para leitura. */
+
+:root {
+  --color-bg: #fdfcf9;
+  --color-surface: #ffffff;
+  --color-ink: #1c232e;
+  --color-muted: #4b5563;
+  --color-border: #d9d3c5;
+  --color-accent: #1e40af;
+  --color-accent-hover: #1e3a8a;
+  --color-focus: #92400e;
+
+  --font-body: Georgia, "Times New Roman", Times, serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --measure: 46rem;
+  --space-section: 2.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: 1.625rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-family: var(--font-ui);
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-top: 0;
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* Foco visível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Link de salto para teclado/leitor de tela */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background-color: var(--color-ink);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  text-decoration: none;
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.skip-link:hover {
+  color: #ffffff;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+.container {
+  width: min(100% - 2rem, var(--measure));
+  margin-inline: auto;
+}
+
+/* Cabeçalho */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1rem;
+}
+
+.site-brand {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.site-brand a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.site-brand a:hover {
+  color: var(--color-accent);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+}
+
+.nav-list a {
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  text-decoration: underline;
+}
+
+/* Hero */
+.hero {
+  padding-block: 2.5rem 2rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-hover);
+}
+
+.lead {
+  max-width: 36rem;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 0;
+  font-family: var(--font-ui);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0.5rem;
+}
+
+.button:hover {
+  background-color: var(--color-accent-hover);
+  color: #ffffff;
+}
+
+/* Seções */
+.section {
+  padding-block: var(--space-section);
+  border-top: 1px solid var(--color-border);
+  scroll-margin-top: 1rem;
+}
+
+.section-intro {
+  max-width: 36rem;
+  color: var(--color-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Estado vazio de posts */
+.empty-state {
+  padding: 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.empty-state p {
+  margin-bottom: 0;
+  color: var(--color-muted);
+}
+
+/* Cards de temas */
+.card-grid {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.card p {
+  margin-bottom: 0;
+  color: var(--color-muted);
+}
+
+/* Rodapé */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding-block: 1.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  justify-content: space-between;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+/* Telas maiores */
+@media (min-width: 40rem) {
+  h1 {
+    font-size: 3.25rem;
+  }
+
+  .hero {
+    padding-block: 3.5rem 2.5rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

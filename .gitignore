@@ -1,0 +1,19 @@
+# Dependências
+node_modules/
+
+# Arquivos de sistema (Windows)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+
+# Arquivos de sistema (macOS)
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs e temporários
+*.log
+*.tmp
+.env
+.env.local
