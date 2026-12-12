@@ -17,7 +17,6 @@
       <p class="site-brand"><a href="#inicio">M-1000</a></p>
       <nav aria-label="Navegação principal">
         <ul class="nav-list">
-          <li><a href="#inicio">Início</a></li>
           <li><a href="#posts">Posts</a></li>
           <li><a href="#temas">Temas</a></li>
           <li><a href="#sobre">Sobre</a></li>
@@ -28,24 +27,109 @@
 
   <main id="conteudo" tabindex="-1">
     <section id="inicio" class="hero" aria-labelledby="titulo-principal">
-      <div class="container">
-        <p class="eyebrow">Blog pessoal de assuntos acadêmicos</p>
-        <h1 id="titulo-principal">M-1000</h1>
+      <!-- Grafismo decorativo: fumaça/tendrilhas azul-elétrico e fitas rubi.
+           Evoca o clima dos pôsteres de referência sem usar imagem externa,
+           marca de terceiros ou texto legível. -->
+      <svg class="hero-art" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="hero-blue" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#00A8FF" stop-opacity="0" />
+            <stop offset="36%" stop-color="#00A8FF" stop-opacity="0.72" />
+            <stop offset="72%" stop-color="#33BBFF" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#00A8FF" stop-opacity="0.14" />
+          </linearGradient>
+          <linearGradient id="hero-ruby" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#B81D33" stop-opacity="0.08" />
+            <stop offset="50%" stop-color="#B81D33" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#B81D33" stop-opacity="0.14" />
+          </linearGradient>
+          <radialGradient id="hero-glow" cx="50%" cy="62%" r="56%">
+            <stop offset="0%" stop-color="#0F153A" stop-opacity="0.95" />
+            <stop offset="55%" stop-color="#0F153A" stop-opacity="0.42" />
+            <stop offset="100%" stop-color="#0F153A" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <rect width="1200" height="760" fill="url(#hero-glow)" />
+
+        <g class="hero-art__smoke" fill="none" stroke="url(#hero-blue)" stroke-linecap="round">
+          <!-- haste central que sobe por trás do título -->
+          <path d="M600 760 C585 660 656 604 616 502 C581 414 641 362 606 286 C581 231 616 192 600 128" stroke-width="3.5" opacity="0.9" />
+          <!-- espirais / volutas -->
+          <path d="M604 302 C524 284 468 330 474 386 C479 432 526 448 557 422 C583 400 572 359 540 365" stroke-width="2.5" opacity="0.8" />
+          <path d="M608 434 C684 412 738 452 737 508 C736 553 690 573 659 546 C633 524 645 484 676 490" stroke-width="2.5" opacity="0.75" />
+          <path d="M602 206 C548 186 500 208 482 250 C468 284 492 314 524 306" stroke-width="2" opacity="0.6" />
+          <!-- folhas / pétalas em contorno -->
+          <path d="M612 520 C542 498 494 540 454 602 C516 608 577 576 612 520 Z" fill="rgba(0,168,255,0.08)" stroke-width="2" opacity="0.85" />
+          <path d="M608 470 C674 442 728 472 758 530 C700 546 642 520 608 470 Z" fill="rgba(0,168,255,0.07)" stroke-width="2" opacity="0.8" />
+          <path d="M605 352 C552 322 500 342 472 394 C526 402 576 384 605 352 Z" fill="rgba(0,168,255,0.06)" stroke-width="1.75" opacity="0.7" />
+          <path d="M607 392 C660 362 716 384 742 434 C688 444 636 424 607 392 Z" fill="rgba(0,168,255,0.06)" stroke-width="1.75" opacity="0.7" />
+          <!-- fiapos finos de fumaça -->
+          <path d="M552 720 C536 640 572 580 544 500 C520 434 548 378 530 318" stroke-width="1.5" opacity="0.5" />
+          <path d="M652 724 C668 646 632 586 662 504 C686 440 658 384 678 326" stroke-width="1.5" opacity="0.5" />
+          <path d="M492 712 C478 640 506 584 484 516" stroke-width="1.25" opacity="0.4" />
+          <path d="M712 708 C726 638 698 584 720 518" stroke-width="1.25" opacity="0.4" />
+          <!-- bolhas -->
+          <circle cx="452" cy="452" r="10" stroke-width="1.5" opacity="0.55" />
+          <circle cx="764" cy="404" r="13" stroke-width="1.5" opacity="0.5" />
+          <circle cx="700" cy="252" r="8" stroke-width="1.5" opacity="0.5" />
+          <circle cx="508" cy="214" r="7" stroke-width="1.5" opacity="0.45" />
+          <circle cx="618" cy="486" r="6" stroke-width="1.5" opacity="0.6" />
+        </g>
+
+        <g class="hero-art__ribbons" fill="none" stroke="url(#hero-ruby)" stroke-linecap="round">
+          <path d="M112 638 C306 544 452 708 622 612 C792 516 932 692 1092 586" stroke-width="3" opacity="0.85" />
+          <path d="M196 704 C378 610 524 762 702 666 C872 574 992 722 1136 642" stroke-width="2" opacity="0.55" />
+          <path d="M388 664 C522 566 694 758 828 650 C902 590 972 652 1014 610" stroke-width="2.5" opacity="0.7" />
+          <path d="M600 618 C536 548 664 500 726 568 C778 624 692 694 600 662 C528 638 548 580 606 566" stroke-width="2.5" opacity="0.75" />
+        </g>
+      </svg>
+
+      <div class="container hero-inner">
+        <p class="eyebrow">Blog pessoal · Assuntos acadêmicos</p>
+
+        <div class="hero-title-wrap">
+          <span class="hero-title-ghost hero-title-ghost--ruby" aria-hidden="true">M-1000</span>
+          <span class="hero-title-ghost hero-title-ghost--blue" aria-hidden="true">M-1000</span>
+          <h1 id="titulo-principal" class="hero-title">M-1000</h1>
+        </div>
+
+        <p class="hero-subtitle">
+          <em>Textos, resumos &amp; reflexões</em>
+          <span>sobre o que se estuda.</span>
+        </p>
+
         <p class="lead">
           Um espaço para registrar, organizar e publicar textos, resumos e
           reflexões sobre temas de estudo, disciplinas e aprendizados.
         </p>
+
         <p class="hero-actions">
           <a class="button" href="#posts">Ver os posts</a>
           <a class="text-link" href="#temas">Conhecer os temas</a>
         </p>
       </div>
+
+      <div class="container hero-foot">
+        <p class="hero-foot__note">Blog pessoal de assuntos acadêmicos</p>
+        <a class="scroll-cue" href="#posts">
+          Explorar
+          <span class="scroll-cue__arrow" aria-hidden="true">↓</span>
+        </a>
+        <p class="hero-foot__note hero-foot__note--right">Textos · Resumos · Reflexões</p>
+      </div>
     </section>
 
     <section id="posts" class="section" aria-labelledby="titulo-posts">
       <div class="container">
-        <h2 id="titulo-posts">Posts</h2>
+        <div class="section-head">
+          <p class="section-kicker" aria-hidden="true"><span class="section-number">01</span></p>
+          <h2 id="titulo-posts">Posts</h2>
+          <p class="section-subtitle">Publicações do blog, em ordem de leitura.</p>
+        </div>
+
         <div class="empty-state">
+          <p class="empty-state__kicker">Seção vazia — por enquanto</p>
           <h3>Primeiro post em breve</h3>
           <p>
             Ainda não há textos publicados. Os primeiros posts aparecerão
@@ -58,21 +142,28 @@
 
     <section id="temas" class="section" aria-labelledby="titulo-temas">
       <div class="container">
-        <h2 id="titulo-temas">Temas</h2>
-        <p class="section-intro">
-          Os conteúdos do blog serão organizados por tipo de texto, para
-          facilitar a leitura e a revisão do que foi estudado.
-        </p>
+        <div class="section-head">
+          <p class="section-kicker" aria-hidden="true"><span class="section-number">02</span></p>
+          <h2 id="titulo-temas">Temas</h2>
+          <p class="section-subtitle section-intro">
+            Os conteúdos do blog serão organizados por tipo de texto, para
+            facilitar a leitura e a revisão do que foi estudado.
+          </p>
+        </div>
+
         <ul class="card-grid">
           <li class="card">
+            <span class="card-number" aria-hidden="true">01</span>
             <h3>Resumos</h3>
             <p>Sínteses de leituras e disciplinas, com os pontos principais de cada tema estudado.</p>
           </li>
           <li class="card">
+            <span class="card-number" aria-hidden="true">02</span>
             <h3>Reflexões</h3>
             <p>Notas e reflexões pessoais sobre os assuntos estudados e o processo de aprendizagem.</p>
           </li>
           <li class="card">
+            <span class="card-number" aria-hidden="true">03</span>
             <h3>Textos de estudo</h3>
             <p>Textos mais extensos sobre temas de estudo, organizados para leitura e consulta.</p>
           </li>
@@ -82,27 +173,37 @@
 
     <section id="sobre" class="section" aria-labelledby="titulo-sobre">
       <div class="container">
-        <h2 id="titulo-sobre">Sobre o M-1000</h2>
-        <p>
-          O <strong>M-1000</strong> é um blog pessoal dedicado a assuntos
-          acadêmicos. O propósito é reunir textos, resumos e reflexões sobre
-          temas de estudo, disciplinas e aprendizados ao longo da trajetória
-          acadêmica, em um único lugar.
-        </p>
-        <p>
-          O site é estático e leve, pensado para leitura confortável em
-          qualquer tela — do celular ao computador.
-        </p>
+        <div class="section-head">
+          <p class="section-kicker" aria-hidden="true"><span class="section-number">03</span></p>
+          <h2 id="titulo-sobre">Sobre o M-1000</h2>
+          <p class="section-subtitle">Propósito, formato e ponto de partida.</p>
+        </div>
+
+        <div class="section-copy">
+          <p>
+            O <strong>M-1000</strong> é um blog pessoal dedicado a assuntos
+            acadêmicos. O propósito é reunir textos, resumos e reflexões sobre
+            temas de estudo, disciplinas e aprendizados ao longo da trajetória
+            acadêmica, em um único lugar.
+          </p>
+          <p>
+            O site é estático e leve, pensado para leitura confortável em
+            qualquer tela — do celular ao computador.
+          </p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>
-        © <span id="ano-atual">2026</span> M-1000 — Blog pessoal de assuntos acadêmicos.
-      </p>
-      <p><a href="#inicio">Voltar ao topo</a></p>
+      <div class="footer-main">
+        <p class="footer-brand">M-1000<span class="footer-brand__dot" aria-hidden="true">.</span></p>
+        <p>
+          © <span id="ano-atual">2026</span> M-1000 — Blog pessoal de assuntos acadêmicos.
+        </p>
+      </div>
+      <p><a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a></p>
     </div>
   </footer>
 </body>
