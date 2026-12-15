@@ -1,7 +1,40 @@
 {
-  "geradoEm": "2026-12-15T17:18:35.435Z",
+  "geradoEm": "2026-12-15T19:36:03.872Z",
   "usuario": "M100-ROSE",
   "projetos": [
+    {
+      "nome": "LITO",
+      "descricao": "Drone controlado por gestos com as duas maos (MediaPipe) + firmware ESP32 BLE",
+      "tecnologias": [
+        "JavaScript",
+        "C++",
+        "CSS",
+        "HTML"
+      ],
+      "linguagemPrincipal": "JavaScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/LITO",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T19:28:00Z"
+    },
+    {
+      "nome": "M-1000",
+      "descricao": "Blog pessoal de assuntos academicos",
+      "tecnologias": [
+        "JavaScript",
+        "CSS",
+        "HTML"
+      ],
+      "linguagemPrincipal": "JavaScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/M-1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T17:53:28Z"
+    },
     {
       "nome": "simulador-fisica",
       "descricao": "Laboratório de Física do M-1000: simuladores interativos de queda livre, MRU/MUV e projétil com React + TypeScript + Vite + Vitest.",
@@ -45,22 +78,6 @@
       "estrelas": 0,
       "forks": 0,
       "atualizadoEm": "2026-12-15T02:00:19Z"
-    },
-    {
-      "nome": "M-1000",
-      "descricao": "Blog pessoal de assuntos academicos",
-      "tecnologias": [
-        "CSS",
-        "HTML",
-        "JavaScript"
-      ],
-      "linguagemPrincipal": "CSS",
-      "topicos": [],
-      "urlRepositorio": "https://github.com/M100-ROSE/M-1000",
-      "urlSite": null,
-      "estrelas": 0,
-      "forks": 0,
-      "atualizadoEm": "2026-12-12T01:22:11Z"
     }
   ]
 }
