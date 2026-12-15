@@ -1,0 +1,38 @@
+{
+  "geradoEm": "2026-12-15T16:47:54.173Z",
+  "usuario": "M100-ROSE",
+  "projetos": [
+    {
+      "nome": "vagas15",
+      "descricao": "Vagas de Jovem Aprendiz para 15 anos em Ponta Grossa e home office, atualizadas 3x ao dia.",
+      "tecnologias": [
+        "Python",
+        "PowerShell",
+        "Batchfile"
+      ],
+      "linguagemPrincipal": "Python",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/vagas15",
+      "urlSite": "https://m100-rose.github.io/vagas15/",
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T02:00:19Z"
+    },
+    {
+      "nome": "M-1000",
+      "descricao": "Blog pessoal de assuntos academicos",
+      "tecnologias": [
+        "CSS",
+        "HTML",
+        "JavaScript"
+      ],
+      "linguagemPrincipal": "CSS",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/M-1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-12T01:22:11Z"
+    }
+  ]
+}
