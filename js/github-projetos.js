@@ -10,9 +10,9 @@
  * Estrategia de obtenção (do melhor para o pior caso):
  *   1. cache em localStorage por 1h (evita o limite de 60 req/h da API);
  *   2. API do GitHub ao vivo (repositórios + linguagens, com concorrência);
- *   3. cache vencido, se houver;
- *   4. snapshot js/projetos-github.json gerado por
- *      scripts/atualizar-projetos-github.mjs;
+ *   3. snapshot js/projetos-github.json (scripts/atualizar-projetos-github.mjs),
+ *      se for mais novo que o cache vencido;
+ *   4. cache vencido, se houver;
  *   5. mensagem de erro com botão "Tentar novamente".
  *
  * Uso no HTML:
@@ -27,7 +27,8 @@
   'use strict';
 
   const GITHUB_USUARIO = 'M100-ROSE';
-  const CACHE_CHAVE = 'm1000-github-projetos-v1';
+  // v2: invalida caches antigos gravados antes de novos projetos entrarem na lista
+  const CACHE_CHAVE = 'm1000-github-projetos-v2';
   const CACHE_MS = 60 * 60 * 1000; // 1 hora
   const TIMEOUT_SITE_MS = 6000;
 
@@ -200,13 +201,17 @@
   }
 
   async function buscarSnapshot() {
-    const dados = await buscarJson(SNAPSHOT_URL);
+    // no-cache: garante o snapshot publicado mais recente, não uma cópia do cache HTTP
+    const resposta = await fetch(SNAPSHOT_URL, { headers: HEADERS, cache: 'no-cache' });
+    if (!resposta.ok) throw new Error(`HTTP ${resposta.status} em ${SNAPSHOT_URL}`);
+    const dados = await resposta.json();
     if (!Array.isArray(dados.projetos)) throw new Error('Snapshot sem a lista de projetos.');
-    return dados.projetos;
+    const em = Date.parse(dados.geradoEm || '');
+    return { projetos: dados.projetos, em: Number.isNaN(em) ? 0 : em };
   }
 
   /**
-   * Cache fresco → ao vivo → cache vencido → snapshot.
+   * Cache fresco → ao vivo → o mais novo entre snapshot e cache vencido.
    * Retorna { projetos, origem } onde origem ∈ {cache, github, snapshot}.
    */
   async function obterProjetos() {
@@ -218,12 +223,20 @@
       salvarCache(projetos);
       return { projetos, origem: 'github' };
     } catch (erroAoVivo) {
-      if (cache) return { projetos: cache.projetos, origem: 'cache' };
+      let snapshot = null;
       try {
-        return { projetos: await buscarSnapshot(), origem: 'snapshot' };
+        snapshot = await buscarSnapshot();
       } catch {
-        throw erroAoVivo;
+        /* sem snapshot acessível: segue para o cache vencido */
       }
+      // Snapshot regenerado depois do cache vence o cache velho (projetos novos entram mesmo offline);
+      // um cache ao vivo mais recente que o snapshot continua vencendo.
+      if (snapshot && (!cache || snapshot.em >= cache.em)) {
+        return { projetos: snapshot.projetos, origem: 'snapshot' };
+      }
+      if (cache) return { projetos: cache.projetos, origem: 'cache' };
+      if (snapshot) return { projetos: snapshot.projetos, origem: 'snapshot' };
+      throw erroAoVivo;
     }
   }
 
