@@ -8,12 +8,14 @@
  *   GitHub Pages respondendo em <usuario>.github.io/<repo>/)
  *
  * Estrategia de obtenção (do melhor para o pior caso):
- *   1. cache em localStorage por 1h (evita o limite de 60 req/h da API);
- *   2. API do GitHub ao vivo (repositórios + linguagens, com concorrência);
- *   3. snapshot js/projetos-github.json (scripts/atualizar-projetos-github.mjs),
- *      se for mais novo que o cache vencido;
- *   4. cache vencido, se houver;
- *   5. mensagem de erro com botão "Tentar novamente".
+ *   1. API do GitHub ao vivo, SEMPRE a cada carregamento/entrada na página
+ *      (fetch com cache: 'no-store', sem cache fresco de localStorage) —
+ *      repositório novo aparece de imediato;
+ *   2. snapshot js/projetos-github.json (scripts/atualizar-projetos-github.mjs),
+ *      se for mais novo que o cache reserva;
+ *   3. cache em localStorage só como reserva offline (nunca vem antes da
+ *      busca ao vivo; é regravado a cada busca bem-sucedida);
+ *   4. mensagem de erro com botão "Tentar novamente".
  *
  * Uso no HTML:
  *   <div class="gh-grid" data-github-projetos>…</div>
@@ -27,9 +29,9 @@
   'use strict';
 
   const GITHUB_USUARIO = 'M100-ROSE';
-  // v2: invalida caches antigos gravados antes de novos projetos entrarem na lista
-  const CACHE_CHAVE = 'm1000-github-projetos-v2';
-  const CACHE_MS = 60 * 60 * 1000; // 1 hora
+  // v3: cache guardado só como reserva offline — nunca serve antes da busca
+  // ao vivo, então projeto novo aparece já no próximo carregamento.
+  const CACHE_CHAVE = 'm1000-github-projetos-v3';
   const TIMEOUT_SITE_MS = 6000;
 
   // Snapshot fica ao lado deste script (js/projetos-github.json),
@@ -78,7 +80,8 @@
   }
 
   async function buscarJson(url) {
-    const resposta = await fetch(url, { headers: HEADERS });
+    // no-store: repuxa da API a cada visita, sem resposta velha do cache HTTP
+    const resposta = await fetch(url, { headers: HEADERS, cache: 'no-store' });
     if (!resposta.ok) throw new Error(`HTTP ${resposta.status} em ${url}`);
     return resposta.json();
   }
@@ -105,7 +108,7 @@
       if (!bruto) return null;
       const { em, projetos } = JSON.parse(bruto);
       if (!Array.isArray(projetos)) return null;
-      return { em, projetos, fresco: Date.now() - em < CACHE_MS };
+      return { em, projetos };
     } catch {
       return null; // localStorage indisponível (ex.: alguns contextos file://)
     }
@@ -164,6 +167,7 @@
         method: 'HEAD',
         redirect: 'follow',
         signal: controlador.signal,
+        cache: 'no-store',
       });
       return resposta.ok ? candidato : null;
     } catch {
@@ -201,8 +205,8 @@
   }
 
   async function buscarSnapshot() {
-    // no-cache: garante o snapshot publicado mais recente, não uma cópia do cache HTTP
-    const resposta = await fetch(SNAPSHOT_URL, { headers: HEADERS, cache: 'no-cache' });
+    // no-store: garante o snapshot publicado mais recente, não uma cópia do cache HTTP
+    const resposta = await fetch(SNAPSHOT_URL, { headers: HEADERS, cache: 'no-store' });
     if (!resposta.ok) throw new Error(`HTTP ${resposta.status} em ${SNAPSHOT_URL}`);
     const dados = await resposta.json();
     if (!Array.isArray(dados.projetos)) throw new Error('Snapshot sem a lista de projetos.');
@@ -211,12 +215,13 @@
   }
 
   /**
-   * Cache fresco → ao vivo → o mais novo entre snapshot e cache vencido.
+   * Ao vivo (sempre) → o mais novo entre snapshot e cache reserva.
    * Retorna { projetos, origem } onde origem ∈ {cache, github, snapshot}.
+   * O cache nunca vem antes da API: ele só é lido antes para servir de
+   * reserva caso a busca ao vivo falhe (offline/limite da API).
    */
   async function obterProjetos() {
-    const cache = lerCache();
-    if (cache?.fresco) return { projetos: cache.projetos, origem: 'cache' };
+    const reserva = lerCache();
 
     try {
       const projetos = await buscarProjetosAoVivo();
@@ -227,14 +232,14 @@
       try {
         snapshot = await buscarSnapshot();
       } catch {
-        /* sem snapshot acessível: segue para o cache vencido */
+        /* sem snapshot acessível: segue para o cache reserva */
       }
       // Snapshot regenerado depois do cache vence o cache velho (projetos novos entram mesmo offline);
       // um cache ao vivo mais recente que o snapshot continua vencendo.
-      if (snapshot && (!cache || snapshot.em >= cache.em)) {
+      if (snapshot && (!reserva || snapshot.em >= reserva.em)) {
         return { projetos: snapshot.projetos, origem: 'snapshot' };
       }
-      if (cache) return { projetos: cache.projetos, origem: 'cache' };
+      if (reserva) return { projetos: reserva.projetos, origem: 'cache' };
       if (snapshot) return { projetos: snapshot.projetos, origem: 'snapshot' };
       throw erroAoVivo;
     }
@@ -387,18 +392,13 @@
 
   /* ---------- inicialização ---------- */
 
-  async function carregar(forcar = false) {
+  async function carregar() {
     const containers = [...document.querySelectorAll('[data-github-projetos]')];
     const status = document.querySelector('[data-github-status]');
     if (!containers.length) return;
 
     containers.forEach((c) => c.setAttribute('aria-busy', 'true'));
     if (status) status.textContent = 'Buscando projetos no GitHub…';
-    if (forcar) {
-      try {
-        localStorage.removeItem(CACHE_CHAVE);
-      } catch {}
-    }
 
     try {
       const { projetos, origem } = await obterProjetos();
@@ -407,17 +407,25 @@
       const busca = document.querySelector('[data-github-busca]');
       if (busca?.value) aplicarBusca(busca.value);
     } catch {
-      containers.forEach((c) => mostrarErro(c, () => carregar(true)));
+      containers.forEach((c) => mostrarErro(c, () => carregar()));
       if (status) status.textContent = '';
     }
   }
 
+  let jaIniciou = false;
   function iniciar() {
+    if (jaIniciou) return;
     if (!document.querySelector('[data-github-projetos]')) return;
+    jaIniciou = true;
     document
       .querySelectorAll('[data-github-busca]')
       .forEach((input) => input.addEventListener('input', () => aplicarBusca(input.value)));
     carregar();
+    // Voltou para a página pelo cache do navegador (botão voltar): a página
+    // nem recarrega, então repuxamos os projetos do GitHub ao entrar de novo.
+    window.addEventListener('pageshow', (evento) => {
+      if (evento.persisted) carregar();
+    });
   }
 
   if (document.readyState === 'loading') {
