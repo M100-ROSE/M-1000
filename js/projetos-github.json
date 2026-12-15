@@ -1,7 +1,35 @@
 {
-  "geradoEm": "2026-12-15T16:47:54.173Z",
+  "geradoEm": "2026-12-15T17:18:35.435Z",
   "usuario": "M100-ROSE",
   "projetos": [
+    {
+      "nome": "simulador-fisica",
+      "descricao": "Laboratório de Física do M-1000: simuladores interativos de queda livre, MRU/MUV e projétil com React + TypeScript + Vite + Vitest.",
+      "tecnologias": [
+        "TypeScript",
+        "CSS",
+        "HTML",
+        "fisica",
+        "react",
+        "simulador",
+        "vite",
+        "vitest"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [
+        "fisica",
+        "react",
+        "simulador",
+        "typescript",
+        "vite",
+        "vitest"
+      ],
+      "urlRepositorio": "https://github.com/M100-ROSE/simulador-fisica",
+      "urlSite": "https://m100-rose.github.io/simulador-fisica/",
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T17:18:31Z"
+    },
     {
       "nome": "vagas15",
       "descricao": "Vagas de Jovem Aprendiz para 15 anos em Ponta Grossa e home office, atualizadas 3x ao dia.",
