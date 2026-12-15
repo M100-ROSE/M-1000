@@ -223,14 +223,6 @@ body.locked { overflow: hidden; height: 100vh; }
 main { overflow-x: clip; }
 html, body { overflow-x: clip; }
 
-/* cosmos e jardim */
-.cena--coluna { flex-direction: column; justify-content: flex-start; align-items: stretch; height: 100vh; height: 100svh; min-height: 34rem; padding: 6rem 0 1rem; }
-.cabeca { padding: 0 var(--margem); text-align: center; }
-.cabeca p, #ficha { color: var(--text-muted); margin-top: .6rem; }
-#planetas { flex: 1; min-height: 0; width: 100%; cursor: pointer; }
-#ficha { text-align: center; min-height: 3.2em; padding: 0 var(--margem) 3rem; color: var(--text); }
-.projeto figure.lua { display: flex; align-items: center; justify-content: center; }
-.projeto figure.lua canvas { width: auto; height: auto; max-width: 100%; max-height: 100%; aspect-ratio: 1; filter: drop-shadow(0 0 40px rgba(220,225,255,.12)); }
 @media (max-width: 760px) { .nav { gap: .8rem; font-size: .8rem; flex-wrap: wrap; justify-content: center; } }
 
 /* menu legível sobre as flores */
