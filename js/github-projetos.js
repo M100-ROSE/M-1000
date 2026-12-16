@@ -18,12 +18,14 @@
  *   4. mensagem de erro com botão "Tentar novamente" só se nada acima existir.
  *
  * Curadoria: os cards são separados em "Produtos e apps" e "Estudos por
- * stack" (um CRUD por linguagem/framework). Na home — onde os 4 destaques já
- * têm seção própria — a grade mostra só produtos que não são os destaques
- * (data-github-apenas-produtos); a página de Projetos mostra tudo.
+ * stack" (um CRUD por linguagem/framework).
+ *   - data-github-paginado="6" na home: acervo COMPLETO, ordenado com
+ *     produtos primeiro, em lotes de 6 com botão "Ver mais" (a busca expande
+ *     tudo para filtrar e volta aos lotes quando é limpa);
+ *   - sem o atributo (projetos.html): tudo de uma vez, em duas prateleiras.
  *
  * Uso no HTML:
- *   <div class="gh-grid" data-github-projetos>…</div>
+ *   <div class="gh-grid" data-github-projetos data-github-paginado="6">…</div>
  *   <input data-github-busca>            (opcional: filtra os cards)
  *   <p data-github-status role="status"> (opcional: anuncia a contagem)
  *
@@ -187,12 +189,14 @@
 
   /* ---------- renderização ---------- */
 
-  function criarCartao(projeto, indice) {
+  function criarCartao(projeto, indice, comTipo = false) {
     const card = el('article', 'gh-card');
     card.style.transitionDelay = `${(indice % 6) * 60}ms`;
     card.dataset.busca = normalizarTexto(
       `${projeto.nome} ${projeto.descricao || ''} ${(projeto.tecnologias || []).join(' ')}`,
     );
+    // na grade misturada da home, marca o que é estudo de stack
+    if (comTipo && ehEstudo(projeto)) card.appendChild(el('p', 'gh-card__tipo', 'Estudo de stack'));
 
     card.appendChild(el('h3', 'gh-card__nome', projeto.nome));
     card.appendChild(
@@ -283,34 +287,102 @@
   const DESTAQUES = new Set(['painel-m1000', 'esp32-clima-m1000', 'lito', 'm1000-api']);
 
   const ehEstudo = (p) => ESTUDOS_POR_STACK.has(p.nome.toLowerCase());
-  const ehDestaque = (p) => DESTAQUES.has(p.nome.toLowerCase());
-  const soProdutos = (container) => container.hasAttribute('data-github-apenas-produtos');
 
-  function projetosDaGrade(container, projetos) {
-    return soProdutos(container)
-      ? projetos.filter((p) => !ehEstudo(p) && !ehDestaque(p))
-      : projetos;
+  /** Lote por vez na grade paginada (0 = tudo de uma vez, em prateleiras). */
+  const porVez = (container) => Number(container.getAttribute('data-github-paginado')) || 0;
+
+  const controlePaginacao = (container) =>
+    [...container.children].find((n) => n.classList.contains('gh-paginacao'));
+
+  // produtos primeiro; os estudos por stack vêm depois
+  function ordenarCuradoria(projetos) {
+    return [...projetos.filter((p) => !ehEstudo(p)), ...projetos.filter(ehEstudo)];
   }
 
   function textoStatus(projetos, origem) {
-    const container = document.querySelector('[data-github-projetos]');
-    const total = container ? projetosDaGrade(container, projetos).length : projetos.length;
+    const total = projetos.length;
     const base = total === 1 ? '1 projeto no GitHub' : `${total} projetos no GitHub`;
     return origem === 'snapshot' ? `${base} (versão salva, sem conexão com a API)` : base;
   }
 
+  function criarControle(container) {
+    let caixa = controlePaginacao(container);
+    if (!caixa) {
+      caixa = el('div', 'gh-paginacao');
+      const botao = el('button', 'gh-link gh-mais', 'Ver mais projetos');
+      botao.type = 'button';
+      botao.addEventListener('click', () => mostrarLote(container));
+      const contagem = el('p', 'gh-paginacao__contagem', '');
+      contagem.setAttribute('role', 'status');
+      caixa.append(botao, contagem);
+    }
+    return caixa;
+  }
+
+  function atualizarControle(container) {
+    const caixa = controlePaginacao(container);
+    if (!caixa) return;
+    const total = container._todos?.length || 0;
+    const mostrados = container._mostrados || 0;
+    const restam = total - mostrados;
+    const botao = caixa.querySelector('.gh-mais');
+    botao.hidden = restam <= 0;
+    botao.textContent = `Ver mais ${Math.min(porVez(container), restam)} de ${total} projetos`;
+    caixa.querySelector('.gh-paginacao__contagem').textContent =
+      mostrados >= total
+        ? `${total} projeto(s) exibido(s)`
+        : `${mostrados} de ${total} projeto(s) exibido(s)`;
+  }
+
+  function mostrarLote(container, quantidade = porVez(container)) {
+    const inicio = container._mostrados || 0;
+    const lote = (container._todos || []).slice(inicio, inicio + quantidade);
+    lote.forEach((p, i) => container.appendChild(criarCartao(p, inicio + i, true)));
+    container._mostrados = inicio + lote.length;
+    container.appendChild(criarControle(container)); // controle sempre por último no grid
+    atualizarControle(container);
+    observarCards(container);
+  }
+
+  function expandirTudo(container) {
+    if ((container._mostrados || 0) < (container._todos?.length || 0)) {
+      mostrarLote(container, container._todos.length);
+    }
+  }
+
+  function reiniciarPaginacao(container) {
+    if (!porVez(container) || !container._todos) return;
+    [...container.children]
+      .filter((n) => n.classList.contains('gh-card') || n.classList.contains('gh-paginacao'))
+      .forEach((n) => n.remove());
+    container._mostrados = 0;
+    mostrarLote(container);
+  }
+
   function renderizar(container, projetos) {
     container.replaceChildren();
-    // a grade agora é montada por prateleira (grupo > título + .gh-grid)
-    container.classList.remove('gh-grid');
     container.setAttribute('aria-busy', 'false');
-    const lista = projetosDaGrade(container, projetos);
-    if (!lista.length) {
+    if (!projetos.length) {
       container.appendChild(
         el('p', 'gh-status', 'Nenhum repositório público encontrado no GitHub por enquanto.'),
       );
       return;
     }
+
+    // lista completa da grade (usada pela contagem ao limpar a busca)
+    container._todos = projetos;
+
+    // home: acervo completo em lotes (produtos primeiro, estudos depois)
+    if (porVez(container)) {
+      container.classList.add('gh-grid');
+      container._todos = ordenarCuradoria(projetos);
+      container._mostrados = 0;
+      mostrarLote(container);
+      return;
+    }
+
+    // projetos.html: tudo de uma vez, em duas prateleiras
+    container.classList.remove('gh-grid');
     const montarGrupo = (titulo, itens) => {
       if (!itens.length) return;
       const grupo = el('div', 'gh-grupo');
@@ -320,8 +392,8 @@
       grupo.appendChild(grade);
       container.appendChild(grupo);
     };
-    montarGrupo('Produtos e apps', lista.filter((p) => !ehEstudo(p)));
-    if (!soProdutos(container)) montarGrupo('Estudos por stack', lista.filter(ehEstudo));
+    montarGrupo('Produtos e apps', projetos.filter((p) => !ehEstudo(p)));
+    montarGrupo('Estudos por stack', projetos.filter(ehEstudo));
     observarCards(container);
   }
 
@@ -358,6 +430,13 @@
 
   function aplicarBusca(termo) {
     const busca = normalizarTexto(termo);
+    // a busca cobre o acervo inteiro: na grade paginada, expande tudo para
+    // filtrar (e volta aos lotes de 6 quando a busca é limpa)
+    document.querySelectorAll('[data-github-projetos]').forEach((container) => {
+      if (!porVez(container)) return;
+      if (busca) expandirTudo(container);
+      else reiniciarPaginacao(container);
+    });
     let visiveis = 0;
     document.querySelectorAll('[data-github-projetos] .gh-card').forEach((card) => {
       const mostrar = !busca || card.dataset.busca.includes(busca);
@@ -371,6 +450,12 @@
     const status = document.querySelector('[data-github-status]');
     if (status && busca) {
       status.textContent = visiveis ? `${visiveis} projeto(s) encontrado(s)` : 'Nada encontrado para essa busca.';
+    } else if (status) {
+      // busca limpa: volta a contagem normal (ex.: "46 projetos no GitHub")
+      const container = document.querySelector('[data-github-projetos]');
+      if (container?._origem && container._todos) {
+        status.textContent = textoStatus(container._todos, container._origem);
+      }
     }
     return visiveis;
   }
@@ -411,7 +496,10 @@
     }
 
     if (exibidos) {
-      containers.forEach((c) => renderizar(c, exibidos));
+      containers.forEach((c) => {
+        c._origem = origem;
+        renderizar(c, exibidos);
+      });
       if (status) status.textContent = textoStatus(exibidos, origem);
       if (busca?.value) aplicarBusca(busca.value);
     }
@@ -429,7 +517,10 @@
         aoVivo.length !== exibidos.length ||
         aoVivo.some((p, i) => p.nome !== exibidos[i]?.nome || p.atualizadoEm !== exibidos[i]?.atualizadoEm);
       if (mudou) {
-        containers.forEach((c) => renderizar(c, aoVivo));
+        containers.forEach((c) => {
+          c._origem = 'github';
+          renderizar(c, aoVivo);
+        });
         if (busca?.value) aplicarBusca(busca.value);
       }
       if (status) status.textContent = textoStatus(aoVivo, 'github');
