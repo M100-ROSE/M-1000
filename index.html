@@ -11,12 +11,36 @@
   <meta property="og:image" content="https://m-1000.onrender.com/assets/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0c0c0c" />
+  <link rel="canonical" href="https://m-1000.onrender.com/" />
   <title>Kaike Guerlinguer | Desenvolvedor full stack e IoT</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kaike Guerlinguer",
+    "jobTitle": "Desenvolvedor full stack e IoT",
+    "url": "https://m-1000.onrender.com/",
+    "email": "mailto:kaikeguerlinguer@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Ponta Grossa", "addressRegion": "PR", "addressCountry": "BR" },
+    "sameAs": [
+      "https://github.com/M100-ROSE",
+      "https://www.linkedin.com/in/kaike-guerlinguer-322544323/"
+    ],
+    "knowsAbout": ["JavaScript", "TypeScript", "React", "Node.js", "Python", "ESP32", "OpenCV", "MediaPipe", "IoT"]
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23000' stroke='%23ffc61a' stroke-width='4'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <noscript><style>
+    /* sem JavaScript: nada de intro/loading prendendo o conteúdo */
+    #carregando, #intro { display: none !important; }
+    #site { display: block !important; }
+    body.locked { overflow: auto; height: auto; }
+    .cena .revela, .gh-card { opacity: 1 !important; translate: none !important; }
+  </style></noscript>
 </head>
 <body class="locked">
 
@@ -50,6 +74,7 @@
         <nav class="nav" aria-label="Navegação principal">
           <a href="#sobre">Sobre</a>
           <a href="#projetos">Projetos</a>
+          <a href="projetos.html">Todos os projetos</a>
           <a href="#contato">Contato</a>
         </nav>
       </div>
@@ -96,6 +121,7 @@
             </g>
           </svg>
           <p class="revela">Desenvolvedor full stack e IoT — estudante de Desenvolvimento de Sistemas em Ponta Grossa, Paraná.</p>
+          <p class="hero-disponivel revela"><span class="ponto" aria-hidden="true"></span> Buscando minha primeira oportunidade em TI · Ponta Grossa (PR)</p>
           <div class="hero-cta revela">
             <a class="btn-primario" href="curriculos/kaike-guerlinguer-curriculo-web.pdf" download>Baixar currículo (PDF)</a>
             <a class="btn-secundario" href="https://www.linkedin.com/in/kaike-guerlinguer-322544323/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -192,10 +218,10 @@
           <div class="bloco">
             <p class="indice">GitHub</p>
             <h2 class="titulo" id="github-titulo" data-embaralhar>Projetos do GitHub</h2>
-            <p class="revela">Além dos 4 destaques acima — fixos nesta página, sem depender da API —, todos os meus outros repositórios públicos, buscados automaticamente do GitHub: cada card traz o projeto, suas tecnologias, a descrição e o link do site quando ele está hospedado.</p>
-            <p class="gh-status" data-github-status role="status">Buscando projetos no GitHub…</p>
+            <p class="revela">Além dos 4 destaques acima — fixos nesta página, sem depender da API —, meus outros produtos e apps, buscados automaticamente do GitHub: cada card traz o projeto, suas tecnologias, a descrição e o link do site quando ele está hospedado. Os estudos por stack (um CRUD por linguagem ou framework) ficam na <a class="link-inline" href="projetos.html">página de Projetos</a>, para não afogar a vitrine.</p>
+            <p class="gh-status" data-github-status role="status">Carregando projetos…</p>
           </div>
-          <div class="gh-grid" data-github-projetos aria-busy="true">
+          <div class="gh-grid" data-github-projetos data-github-apenas-produtos aria-busy="true">
             <!-- cards gerados por js/github-projetos.js (scrapper do GitHub) -->
             <noscript>
               <p>Ative o JavaScript para ver os projetos carregados do GitHub, ou acesse
@@ -228,7 +254,7 @@
     <button id="som" aria-pressed="false">som <span>desligado</span></button>
       </div>
 
-  <script src="js/script.js"></script>
-  <script src="js/github-projetos.js"></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/github-projetos.js" defer></script>
 </body>
 </html>

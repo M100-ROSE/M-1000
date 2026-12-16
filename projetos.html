@@ -4,8 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Projetos de Kaike Guerlinguer — Desenvolvedor full stack e IoT. Todos os repositórios públicos do GitHub, com tecnologias, descrição e link do site hospedado quando houver." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Projetos — Kaike Guerlinguer | Desenvolvedor full stack e IoT" />
+  <meta property="og:description" content="Todos os repositórios públicos de Kaike Guerlinguer: produtos e apps em destaque e estudos por stack, com tecnologias e links de demo." />
+  <meta property="og:url" content="https://m-1000.onrender.com/projetos.html" />
   <meta property="og:image" content="https://m-1000.onrender.com/assets/og-image.png" />
   <meta name="theme-color" content="#0c0c0c" />
+  <link rel="canonical" href="https://m-1000.onrender.com/projetos.html" />
   <title>Projetos — Kaike Guerlinguer | Desenvolvedor full stack e IoT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,11 +32,11 @@
   <main class="doc doc--projetos">
     <a class="doc-back" href="index.html">← Voltar</a>
     <h1>Projetos</h1>
-    <p class="doc-intro">Todos os meus repositórios públicos, buscados automaticamente do GitHub. Cada card traz o projeto, suas tecnologias, a descrição e — quando o projeto está hospedado — o link do site.</p>
+    <p class="doc-intro">Todos os meus repositórios públicos, buscados automaticamente do GitHub e organizados em duas prateleiras: <strong>produtos e apps</strong> primeiro; depois, os <strong>estudos por stack</strong> — um CRUD/exercício por linguagem ou framework, que documentam o aprendizado de cada tecnologia. Cada card traz o projeto, suas tecnologias, a descrição e — quando hospedado — o link do site.</p>
 
     <label class="sr-only" for="busca-projetos">Buscar projeto ou tecnologia</label>
     <input class="gh-busca" id="busca-projetos" type="search" data-github-busca placeholder="Buscar por nome ou tecnologia…" autocomplete="off" />
-    <p class="gh-status" data-github-status role="status">Buscando projetos no GitHub…</p>
+    <p class="gh-status" data-github-status role="status">Carregando projetos…</p>
 
     <div class="gh-grid" data-github-projetos aria-busy="true">
       <!-- cards gerados por js/github-projetos.js (scrapper do GitHub) -->
@@ -44,6 +49,6 @@
     <p class="gh-perfil">Veja tudo no <a href="https://github.com/M100-ROSE" target="_blank" rel="noopener">github.com/M100-ROSE ↗</a></p>
   </main>
 
-  <script src="js/github-projetos.js"></script>
+  <script src="js/github-projetos.js" defer></script>
 </body>
 </html>
