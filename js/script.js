@@ -524,14 +524,18 @@ document.querySelector('.hint').innerHTML = 'Arraste para girar<br>Clique no bur
 hit.addEventListener('click', swallow);
 document.getElementById('skip-intro').addEventListener('click', () => finish(true));
 
-// quem já entrou (ex.: voltando de outra página) não revê a introdução
-// (recarregar a página mostra a introdução de novo)
+// quem já entrou (ex.: voltando de outra página ou recarregando na mesma
+// sessão) não revê a introdução — só a primeira visita da sessão a mostra
 const recarregou = performance.getEntriesByType('navigation')[0]?.type === 'reload';
 let jaEntrou = !!location.hash;
 try { jaEntrou = jaEntrou || !!sessionStorage.getItem('entrou'); } catch {}
-if (recarregou) { jaEntrou = false; history.replaceState(null, '', location.pathname); history.scrollRestoration = 'manual'; }
+if (recarregou) { history.scrollRestoration = 'manual'; }
 
-if (gl && !jaEntrou) {
+if (!gl && !jaEntrou) {
+  // sem WebGL a galáxia não roda: entra direto (o bloco da flor, no fim do
+  // script, esconde a intro e revela o site) em vez de prender o visitante
+  jaEntrou = true;
+} else if (gl && !jaEntrou) {
   initGL();
   build();
   disk = makeGroup(stardust);
@@ -550,7 +554,16 @@ if (!caixa) return;
 const tela = document.createElement('canvas');
 caixa.appendChild(tela);
 const gl = tela.getContext('webgl', { antialias: true, premultipliedAlpha: true });
-if (!gl) return;
+if (!gl) {
+  // sem WebGL para a flor: garante o site visível (intro fora, cenas reveladas)
+  // em vez de sair sem registrar quem revela o conteúdo ao rolar
+  const introEl = document.getElementById('intro');
+  if (introEl) introEl.style.display = 'none';
+  document.body.classList.remove('locked');
+  site.hidden = false;
+  document.querySelectorAll('.cena').forEach(c => c.classList.add('visivel'));
+  return;
+}
 
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ESPERA = 2.5;                   // segundos que a pétala espera antes de voltar

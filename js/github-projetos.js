@@ -7,15 +7,20 @@
  *   link do repositório · link do site quando hospedado (homepage ou
  *   GitHub Pages respondendo em <usuario>.github.io/<repo>/)
  *
- * Estrategia de obtenção (do melhor para o pior caso):
- *   1. API do GitHub ao vivo, SEMPRE a cada carregamento/entrada na página
- *      (fetch com cache: 'no-store', sem cache fresco de localStorage) —
- *      repositório novo aparece de imediato;
- *   2. snapshot js/projetos-github.json (scripts/atualizar-projetos-github.mjs),
- *      se for mais novo que o cache reserva;
- *   3. cache em localStorage só como reserva offline (nunca vem antes da
- *      busca ao vivo; é regravado a cada busca bem-sucedida);
- *   4. mensagem de erro com botão "Tentar novamente".
+ * Estrategia de obtenção (snapshot primeiro, API em segundo plano):
+ *   1. snapshot js/projetos-github.json (scripts/atualizar-projetos-github.mjs,
+ *      gerado com token: traz linguagens e site de cada repo) — renderiza na
+ *      hora, sem depender da cota da API;
+ *   2. em segundo plano, no máximo 1x/hora por visitante, UMA chamada à lista
+ *      de repos (sem /languages nem HEAD por repo: são ~90 requisições que
+ *      estouram o limite de 60/h sem token) mesclada com o snapshot;
+ *   3. cache em localStorage (TTL de 1h) como reserva offline;
+ *   4. mensagem de erro com botão "Tentar novamente" só se nada acima existir.
+ *
+ * Curadoria: os cards são separados em "Produtos e apps" e "Estudos por
+ * stack" (um CRUD por linguagem/framework). Na home — onde os 4 destaques já
+ * têm seção própria — a grade mostra só produtos que não são os destaques
+ * (data-github-apenas-produtos); a página de Projetos mostra tudo.
  *
  * Uso no HTML:
  *   <div class="gh-grid" data-github-projetos>…</div>
@@ -29,10 +34,10 @@
   'use strict';
 
   const GITHUB_USUARIO = 'M100-ROSE';
-  // v3: cache guardado só como reserva offline — nunca serve antes da busca
-  // ao vivo, então projeto novo aparece já no próximo carregamento.
+  // v3: cache da última busca ao vivo (TTL de 1h em CACHE_TTL_MS); depois do
+  // snapshot na tela, ele dispensa nova chamada à API por 1h por visitante.
   const CACHE_CHAVE = 'm1000-github-projetos-v3';
-  const TIMEOUT_SITE_MS = 6000;
+  const CACHE_TTL_MS = 60 * 60 * 1000; // 1h: a atualização ao vivo é, no máximo, 1x/hora/visitante
 
   // Snapshot fica ao lado deste script (js/projetos-github.json),
   // independente da página que o carrega.
@@ -86,20 +91,6 @@
     return resposta.json();
   }
 
-  /** Executa fn sobre os itens com no máximo `limite` promessas em aberto. */
-  async function mapearComConcorrencia(itens, limite, fn) {
-    const resultados = new Array(itens.length);
-    let proximo = 0;
-    async function trabalhador() {
-      while (proximo < itens.length) {
-        const i = proximo++;
-        resultados[i] = await fn(itens[i], i);
-      }
-    }
-    await Promise.all(Array.from({ length: Math.min(limite, itens.length) }, trabalhador));
-    return resultados;
-  }
-
   /* ---------- cache ---------- */
 
   function lerCache() {
@@ -140,68 +131,43 @@
     );
   }
 
-  async function buscarLinguagens(dono, repo) {
-    try {
-      return await buscarJson(`https://api.github.com/repos/${dono}/${repo}/languages`);
-    } catch {
-      return {};
-    }
+  function cacheFresco(registro) {
+    return !!registro && Number.isFinite(registro.em) && Date.now() - registro.em < CACHE_TTL_MS;
   }
 
-  /** Site hospedado: homepage do repo ou GitHub Pages respondendo. */
-  async function detectarSite(repo) {
-    const homepage = urlHttpSegura(repo.homepage);
-    if (homepage) return homepage;
-
-    const nome = repo.name.toLowerCase();
-    const dono = repo.owner.login.toLowerCase();
-    const candidato =
-      nome === dono || nome === `${dono}.github.io`
-        ? `https://${dono}.github.io/`
-        : `https://${dono}.github.io/${repo.name}/`;
-
-    const controlador = new AbortController();
-    const timer = setTimeout(() => controlador.abort(), TIMEOUT_SITE_MS);
-    try {
-      const resposta = await fetch(candidato, {
-        method: 'HEAD',
-        redirect: 'follow',
-        signal: controlador.signal,
-        cache: 'no-store',
-      });
-      return resposta.ok ? candidato : null;
-    } catch {
-      return null; // 404/CORS/timeout = sem site nesse endereço
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async function montarProjeto(repo) {
-    const linguagens = await buscarLinguagens(repo.owner.login, repo.name);
-    const tecnologias = Object.entries(linguagens)
-      .sort((a, b) => b[1] - a[1])
-      .map(([nome]) => nome);
-    for (const topico of repo.topics || []) {
-      if (!tecnologias.some((t) => t.toLowerCase() === topico.toLowerCase())) tecnologias.push(topico);
-    }
+  /**
+   * Montagem barata a partir da lista de repos: UMA requisição no total.
+   * Nada de /languages nem HEAD por repo (era 1 + 2×repo por visita, o que
+   * estoura o limite de 60/h sem token em duas visitas). O que a lista não
+   * traz — linguagens completas e o site detectado — vem do snapshot
+   * anterior (`anterior`), gerado pelo script com token.
+   */
+  function montarProjeto(repo, anterior) {
+    const tecnologias = [];
+    const adicionar = (t) => {
+      if (t && !tecnologias.some((x) => x.toLowerCase() === t.toLowerCase())) tecnologias.push(t);
+    };
+    adicionar(repo.language);
+    for (const topico of repo.topics || []) adicionar(topico);
+    for (const t of anterior?.tecnologias || []) adicionar(t);
     return {
       nome: repo.name,
-      descricao: repo.description?.trim() || null,
+      descricao: repo.description?.trim() || anterior?.descricao || null,
       tecnologias,
       linguagemPrincipal: repo.language || tecnologias[0] || null,
       topicos: repo.topics || [],
       urlRepositorio: repo.html_url,
-      urlSite: await detectarSite(repo),
+      urlSite: urlHttpSegura(repo.homepage) || anterior?.urlSite || null,
       estrelas: repo.stargazers_count || 0,
       forks: repo.forks_count || 0,
       atualizadoEm: repo.updated_at,
     };
   }
 
-  async function buscarProjetosAoVivo() {
+  async function buscarProjetosAoVivo(anteriores) {
+    const porNome = new Map((anteriores || []).map((p) => [p.nome.toLowerCase(), p]));
     const repos = await buscarRepositorios();
-    return mapearComConcorrencia(repos, 4, montarProjeto);
+    return repos.map((repo) => montarProjeto(repo, porNome.get(repo.name.toLowerCase())));
   }
 
   async function buscarSnapshot() {
@@ -214,36 +180,10 @@
     return { projetos: dados.projetos, em: Number.isNaN(em) ? 0 : em };
   }
 
-  /**
-   * Ao vivo (sempre) → o mais novo entre snapshot e cache reserva.
-   * Retorna { projetos, origem } onde origem ∈ {cache, github, snapshot}.
-   * O cache nunca vem antes da API: ele só é lido antes para servir de
-   * reserva caso a busca ao vivo falhe (offline/limite da API).
+  /*
+   * (sem obterProjetos: o fluxo snapshot-primeiro fica em carregar(), que
+   * renderiza da melhor fonte local e só depois tenta atualizar ao vivo)
    */
-  async function obterProjetos() {
-    const reserva = lerCache();
-
-    try {
-      const projetos = await buscarProjetosAoVivo();
-      salvarCache(projetos);
-      return { projetos, origem: 'github' };
-    } catch (erroAoVivo) {
-      let snapshot = null;
-      try {
-        snapshot = await buscarSnapshot();
-      } catch {
-        /* sem snapshot acessível: segue para o cache reserva */
-      }
-      // Snapshot regenerado depois do cache vence o cache velho (projetos novos entram mesmo offline);
-      // um cache ao vivo mais recente que o snapshot continua vencendo.
-      if (snapshot && (!reserva || snapshot.em >= reserva.em)) {
-        return { projetos: snapshot.projetos, origem: 'snapshot' };
-      }
-      if (reserva) return { projetos: reserva.projetos, origem: 'cache' };
-      if (snapshot) return { projetos: snapshot.projetos, origem: 'snapshot' };
-      throw erroAoVivo;
-    }
-  }
 
   /* ---------- renderização ---------- */
 
@@ -325,22 +265,63 @@
     cards.forEach((c) => observadorCards.observe(c));
   }
 
+  /* Curadoria: o que é produto (app completo, com demo) e o que é estudo de
+     stack (um CRUD por linguagem/framework). Repo novo fora da lista cai em
+     "produtos" até ser classificado aqui — melhor evidenciar do que esconder. */
+  const ESTUDOS_POR_STACK = new Set([
+    'bun-api-m1000', 'c-estoque-m1000', 'dart-api-m1000', 'deno-api-m1000',
+    'django-escola-m1000', 'dotnet-tarefas', 'express-tarefas-m1000',
+    'fastapi-financas-m1000', 'fastify-estoque', 'flask-biblioteca',
+    'go-api-m1000', 'go-fiber-clube-m1000', 'go-gin-estoque-m1000',
+    'java-boletim', 'koa-laboratorio-m1000', 'kotlin-gradle-m1000',
+    'lua-cli-m1000', 'maven-java-m1000', 'nest-projetos-api',
+    'nuxt-blog-m1000', 'php-api-m1000', 'ruby-api-m1000', 'rust-cli-m1000',
+    'spring-boot-escola-m1000', 'swift-cli-m1000',
+    'sveltekit-diario-m1000', 'grpc-orbita-m1000',
+  ]);
+  // os 4 destaques fixos da home: fora da grade da home, dentro em Projetos
+  const DESTAQUES = new Set(['painel-m1000', 'esp32-clima-m1000', 'lito', 'm1000-api']);
+
+  const ehEstudo = (p) => ESTUDOS_POR_STACK.has(p.nome.toLowerCase());
+  const ehDestaque = (p) => DESTAQUES.has(p.nome.toLowerCase());
+  const soProdutos = (container) => container.hasAttribute('data-github-apenas-produtos');
+
+  function projetosDaGrade(container, projetos) {
+    return soProdutos(container)
+      ? projetos.filter((p) => !ehEstudo(p) && !ehDestaque(p))
+      : projetos;
+  }
+
   function textoStatus(projetos, origem) {
-    const total = projetos.length;
+    const container = document.querySelector('[data-github-projetos]');
+    const total = container ? projetosDaGrade(container, projetos).length : projetos.length;
     const base = total === 1 ? '1 projeto no GitHub' : `${total} projetos no GitHub`;
     return origem === 'snapshot' ? `${base} (versão salva, sem conexão com a API)` : base;
   }
 
   function renderizar(container, projetos) {
     container.replaceChildren();
+    // a grade agora é montada por prateleira (grupo > título + .gh-grid)
+    container.classList.remove('gh-grid');
     container.setAttribute('aria-busy', 'false');
-    if (!projetos.length) {
+    const lista = projetosDaGrade(container, projetos);
+    if (!lista.length) {
       container.appendChild(
         el('p', 'gh-status', 'Nenhum repositório público encontrado no GitHub por enquanto.'),
       );
       return;
     }
-    projetos.forEach((projeto, i) => container.appendChild(criarCartao(projeto, i)));
+    const montarGrupo = (titulo, itens) => {
+      if (!itens.length) return;
+      const grupo = el('div', 'gh-grupo');
+      grupo.appendChild(el('h3', 'gh-categoria', titulo));
+      const grade = el('div', 'gh-grid');
+      itens.forEach((projeto, i) => grade.appendChild(criarCartao(projeto, i)));
+      grupo.appendChild(grade);
+      container.appendChild(grupo);
+    };
+    montarGrupo('Produtos e apps', lista.filter((p) => !ehEstudo(p)));
+    if (!soProdutos(container)) montarGrupo('Estudos por stack', lista.filter(ehEstudo));
     observarCards(container);
   }
 
@@ -383,6 +364,10 @@
       card.hidden = !mostrar;
       if (mostrar) visiveis++;
     });
+    // prateleira sem nenhum card visível some junto (título inclusive)
+    document.querySelectorAll('[data-github-projetos] .gh-grupo').forEach((grupo) => {
+      grupo.hidden = ![...grupo.querySelectorAll('.gh-card')].some((c) => !c.hidden);
+    });
     const status = document.querySelector('[data-github-status]');
     if (status && busca) {
       status.textContent = visiveis ? `${visiveis} projeto(s) encontrado(s)` : 'Nada encontrado para essa busca.';
@@ -398,17 +383,61 @@
     if (!containers.length) return;
 
     containers.forEach((c) => c.setAttribute('aria-busy', 'true'));
-    if (status) status.textContent = 'Buscando projetos no GitHub…';
+    if (status) status.textContent = 'Carregando projetos…';
+    const busca = document.querySelector('[data-github-busca]');
 
+    /* 1) fonte local imediata: snapshot publicado (completo, com linguagens
+       e sites) — ou o cache ao vivo, se for mais novo que o snapshot e
+       ainda estiver dentro do TTL */
+    const reserva = lerCache();
+    let exibidos = null;
+    let origem = null;
+    let snapshotEm = 0;
     try {
-      const { projetos, origem } = await obterProjetos();
-      containers.forEach((c) => renderizar(c, projetos));
-      if (status) status.textContent = textoStatus(projetos, origem);
-      const busca = document.querySelector('[data-github-busca]');
-      if (busca?.value) aplicarBusca(busca.value);
+      const snap = await buscarSnapshot();
+      snapshotEm = snap.em;
+      if (reserva && reserva.em > snap.em && cacheFresco(reserva)) {
+        exibidos = reserva.projetos;
+        origem = 'github';
+      } else {
+        exibidos = snap.projetos;
+        origem = 'snapshot';
+      }
     } catch {
-      containers.forEach((c) => mostrarErro(c, () => carregar()));
-      if (status) status.textContent = '';
+      if (reserva) {
+        exibidos = reserva.projetos;
+        origem = 'cache';
+      }
+    }
+
+    if (exibidos) {
+      containers.forEach((c) => renderizar(c, exibidos));
+      if (status) status.textContent = textoStatus(exibidos, origem);
+      if (busca?.value) aplicarBusca(busca.value);
+    }
+
+    /* 2) atualização ao vivo em segundo plano: no máximo 1x/hora por
+       visitante (cache fresco mais novo que o snapshot dispensa a chamada).
+       Se a API falhar (offline/limite), o snapshot já está na tela e a
+       falha é silenciosa — nada de tela de erro para quem já vê os cards. */
+    if (reserva && cacheFresco(reserva) && reserva.em >= snapshotEm) return;
+    try {
+      const aoVivo = await buscarProjetosAoVivo(exibidos || []);
+      salvarCache(aoVivo);
+      const mudou =
+        !exibidos ||
+        aoVivo.length !== exibidos.length ||
+        aoVivo.some((p, i) => p.nome !== exibidos[i]?.nome || p.atualizadoEm !== exibidos[i]?.atualizadoEm);
+      if (mudou) {
+        containers.forEach((c) => renderizar(c, aoVivo));
+        if (busca?.value) aplicarBusca(busca.value);
+      }
+      if (status) status.textContent = textoStatus(aoVivo, 'github');
+    } catch {
+      if (!exibidos) {
+        containers.forEach((c) => mostrarErro(c, () => carregar()));
+        if (status) status.textContent = '';
+      }
     }
   }
 
@@ -422,7 +451,8 @@
       .forEach((input) => input.addEventListener('input', () => aplicarBusca(input.value)));
     carregar();
     // Voltou para a página pelo cache do navegador (botão voltar): a página
-    // nem recarrega, então repuxamos os projetos do GitHub ao entrar de novo.
+    // nem recarrega; carregar() revalida (a busca ao vivo só roda se o cache
+    // tiver vencido o TTL de 1h).
     window.addEventListener('pageshow', (evento) => {
       if (evento.persisted) carregar();
     });

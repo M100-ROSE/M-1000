@@ -1,7 +1,657 @@
 {
-  "geradoEm": "2026-12-15T19:36:03.872Z",
+  "geradoEm": "2026-12-16T02:31:20.723Z",
   "usuario": "M100-ROSE",
   "projetos": [
+    {
+      "nome": "sveltekit-diario-m1000",
+      "descricao": "Portfólio de Kaike Guerlinguer (@M100-ROSE) em SvelteKit: um diário de estudos renderizado no servidor (SSR) com 8 posts sobre astronomia, física, JavaScript, ESP32 e Python. A listagem tem busca por termo e filtro por c",
+      "tecnologias": [
+        "TypeScript",
+        "CSS",
+        "Svelte",
+        "HTML",
+        "JavaScript"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/sveltekit-diario-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T02:31:18Z"
+    },
+    {
+      "nome": "M-1000",
+      "descricao": "Portfolio de Kaike Guerlinguer (@M100-ROSE): site estatico HTML/CSS/JS preto e amarelo, com destaques, demo do LITO e cards ao vivo do GitHub.",
+      "tecnologias": [
+        "JavaScript",
+        "CSS",
+        "HTML",
+        "Python"
+      ],
+      "linguagemPrincipal": "JavaScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/M-1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T02:31:15Z"
+    },
+    {
+      "nome": "koa-laboratorio-m1000",
+      "descricao": "API de agendamento de bancadas de laboratorio de fisica em Node + Koa 2: reservas sem conflito por bancada/horario, JSON e testes node:test.",
+      "tecnologias": [
+        "JavaScript"
+      ],
+      "linguagemPrincipal": "JavaScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/koa-laboratorio-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T02:31:14Z"
+    },
+    {
+      "nome": "go-fiber-clube-m1000",
+      "descricao": "API do clube de astronomia em Go 1.22 + Fiber v2: eventos de observacao e inscricoes com controle de vagas, JSON e testes com app.Test.",
+      "tecnologias": [
+        "Go"
+      ],
+      "linguagemPrincipal": "Go",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/go-fiber-clube-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T02:31:13Z"
+    },
+    {
+      "nome": "express-tarefas-m1000",
+      "descricao": "API de tarefas em Node + Express 4: sessao em cookie, senhas scrypt, persistencia em JSON e testes Jest + Supertest.",
+      "tecnologias": [
+        "JavaScript"
+      ],
+      "linguagemPrincipal": "JavaScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/express-tarefas-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T02:31:12Z"
+    },
+    {
+      "nome": "nuxt-blog-m1000",
+      "descricao": "Blog M-1000 em Nuxt 3 + Vue 3 + TypeScript: SSR, rotas por slug, busca textual, filtro por categoria e SEO por pagina.",
+      "tecnologias": [
+        "TypeScript",
+        "Vue",
+        "CSS"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/nuxt-blog-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T02:31:11Z"
+    },
+    {
+      "nome": "spring-boot-escola-m1000",
+      "descricao": "API REST de biblioteca escolar com Spring Boot, Spring Data JPA, Bean Validation e testes com MockMvc.",
+      "tecnologias": [
+        "Java"
+      ],
+      "linguagemPrincipal": "Java",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/spring-boot-escola-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T02:31:11Z"
+    },
+    {
+      "nome": "c-estoque-m1000",
+      "descricao": "CLI de estoque de componentes eletronicos em C11 puro (stdlib, gcc): regras isoladas, persistencia em texto e precos sempre em centavos inteiros.",
+      "tecnologias": [
+        "C",
+        "Makefile"
+      ],
+      "linguagemPrincipal": "C",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/c-estoque-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T02:31:10Z"
+    },
+    {
+      "nome": "go-gin-estoque-m1000",
+      "descricao": "API REST de estoque de componentes eletronicos em Go + Gin: cadastro, movimentacao com protecao contra saldo negativo, CSV e resumo agregado, persistencia em JSON.",
+      "tecnologias": [
+        "Go"
+      ],
+      "linguagemPrincipal": "Go",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/go-gin-estoque-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T02:31:09Z"
+    },
+    {
+      "nome": "grpc-orbita-m1000",
+      "descricao": "Serviço gRPC em Node.js (@grpc/grpc-js + @grpc/proto-loader) que calcula",
+      "tecnologias": [
+        "JavaScript"
+      ],
+      "linguagemPrincipal": "JavaScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/grpc-orbita-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T02:29:04Z"
+    },
+    {
+      "nome": "docker-pilha-m1000",
+      "descricao": "Pilha Docker completa: Nginx + API Node + PostgreSQL com healthchecks e compose",
+      "tecnologias": [
+        "JavaScript",
+        "HTML"
+      ],
+      "linguagemPrincipal": "JavaScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/docker-pilha-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:59:54Z"
+    },
+    {
+      "nome": "flutter-app-m1000",
+      "descricao": "App Flutter de lembretes de estudos (Material 3) com testes puros e de widget, CI com Docker",
+      "tecnologias": [
+        "Dart",
+        "Dockerfile"
+      ],
+      "linguagemPrincipal": "Dart",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/flutter-app-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:59:21Z"
+    },
+    {
+      "nome": "swift-cli-m1000",
+      "descricao": "CLI de finanças em Swift (SwiftPM/Foundation), testes XCTest rodando no build Docker",
+      "tecnologias": [
+        "Swift",
+        "Dockerfile"
+      ],
+      "linguagemPrincipal": "Swift",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/swift-cli-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:58:46Z"
+    },
+    {
+      "nome": "kotlin-gradle-m1000",
+      "descricao": "CLI de tarefas em Kotlin/JVM com Gradle e JUnit 5, testes rodando no build Docker",
+      "tecnologias": [
+        "Kotlin",
+        "Dockerfile"
+      ],
+      "linguagemPrincipal": "Kotlin",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/kotlin-gradle-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:58:16Z"
+    },
+    {
+      "nome": "maven-java-m1000",
+      "descricao": "API de estoque em Java 21 com Maven e HttpServer do JDK, testes JUnit 5 no build Docker",
+      "tecnologias": [
+        "Java",
+        "Dockerfile"
+      ],
+      "linguagemPrincipal": "Java",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/maven-java-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:22:52Z"
+    },
+    {
+      "nome": "rust-cli-m1000",
+      "descricao": "CLI de finanças em Rust (Cargo, serde), testes no build Docker multi-stage",
+      "tecnologias": [
+        "Rust",
+        "Dockerfile"
+      ],
+      "linguagemPrincipal": "Rust",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/rust-cli-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:22:27Z"
+    },
+    {
+      "nome": "dart-api-m1000",
+      "descricao": "API de finanças em Dart puro (HttpServer), testes com servidor real em porta efêmera e Docker",
+      "tecnologias": [
+        "Dart",
+        "Dockerfile"
+      ],
+      "linguagemPrincipal": "Dart",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/dart-api-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:21:59Z"
+    },
+    {
+      "nome": "deno-api-m1000",
+      "descricao": "API de tarefas em Deno (Deno.serve), deno test sem dependências remotas, Docker com testes no build",
+      "tecnologias": [
+        "TypeScript",
+        "Dockerfile"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/deno-api-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:21:34Z"
+    },
+    {
+      "nome": "bun-api-m1000",
+      "descricao": "API de estoque com Bun.serve e bun test, testes rodando no build Docker",
+      "tecnologias": [
+        "TypeScript",
+        "Dockerfile"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/bun-api-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:21:12Z"
+    },
+    {
+      "nome": "ruby-api-m1000",
+      "descricao": "Biblioteca em Ruby stdlib (TCPServer), Minitest no build Docker e CI com smoke test",
+      "tecnologias": [
+        "Ruby",
+        "Dockerfile"
+      ],
+      "linguagemPrincipal": "Ruby",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/ruby-api-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:19:55Z"
+    },
+    {
+      "nome": "php-api-m1000",
+      "descricao": "API de estoque em PHP puro (front controller, stdlib), testes no build Docker e CI com smoke test",
+      "tecnologias": [
+        "PHP",
+        "Dockerfile"
+      ],
+      "linguagemPrincipal": "PHP",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/php-api-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:12:44Z"
+    },
+    {
+      "nome": "lua-cli-m1000",
+      "descricao": "Finanças pessoais por CLI em Lua puro (sem dependências), testes embutidos no build Docker",
+      "tecnologias": [
+        "Lua",
+        "Dockerfile"
+      ],
+      "linguagemPrincipal": "Lua",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/lua-cli-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:09:53Z"
+    },
+    {
+      "nome": "go-api-m1000",
+      "descricao": "API de estoque em Go (somente stdlib) com testes httptest e Dockerfile multi-stage que testa no build",
+      "tecnologias": [
+        "Go",
+        "Dockerfile"
+      ],
+      "linguagemPrincipal": "Go",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/go-api-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:08:24Z"
+    },
+    {
+      "nome": "angular-orcamentos-m1000",
+      "descricao": "Orçamentos pessoais com Angular standalone: dashboard, transações, metas, signals e localStorage (Pages)",
+      "tecnologias": [
+        "TypeScript",
+        "CSS",
+        "HTML"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/angular-orcamentos-m1000",
+      "urlSite": "https://m100-rose.github.io/angular-orcamentos-m1000/",
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T00:06:38Z"
+    },
+    {
+      "nome": "visao-forma-m1000",
+      "descricao": "Visão computacional: pose com MediaPipe Tasks + OpenCV, ângulos corporais e contagem de repetições",
+      "tecnologias": [
+        "Python"
+      ],
+      "linguagemPrincipal": "Python",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/visao-forma-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T23:23:19Z"
+    },
+    {
+      "nome": "tempo-real-m1000",
+      "descricao": "Chat colaborativo em tempo real: REST + GraphQL + WebSocket, presença, digitando e persistência JSON",
+      "tecnologias": [
+        "JavaScript",
+        "HTML"
+      ],
+      "linguagemPrincipal": "JavaScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/tempo-real-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T23:21:02Z"
+    },
+    {
+      "nome": "nest-projetos-api",
+      "descricao": "Gestão de projetos e tarefas com NestJS: módulos, DTOs validados, guard por chave e persistência JSON",
+      "tecnologias": [
+        "TypeScript"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/nest-projetos-api",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T23:17:17Z"
+    },
+    {
+      "nome": "next-loja-m1000",
+      "descricao": "Loja virtual com Next.js: catálogo, carrinho com cupom/frete, favoritos e checkout (export estático p/ Pages)",
+      "tecnologias": [
+        "TypeScript",
+        "CSS",
+        "JavaScript"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/next-loja-m1000",
+      "urlSite": "https://m100-rose.github.io/next-loja-m1000/",
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T23:16:04Z"
+    },
+    {
+      "nome": "esp32-clima-m1000",
+      "descricao": "Estação climática ESP32/DHT22 com núcleo C++ testável no host (sensação térmica, orvalho, alertas)",
+      "tecnologias": [
+        "C++",
+        "Makefile"
+      ],
+      "linguagemPrincipal": "C++",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/esp32-clima-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T23:07:11Z"
+    },
+    {
+      "nome": "django-escola-m1000",
+      "descricao": "Escola com Django: turmas, alunos, notas ponderadas, boletim e frequência",
+      "tecnologias": [
+        "Python",
+        "HTML"
+      ],
+      "linguagemPrincipal": "Python",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/django-escola-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T23:05:11Z"
+    },
+    {
+      "nome": "fastapi-financas-m1000",
+      "descricao": "Finanças pessoais com FastAPI + JWT + SQLite",
+      "tecnologias": [
+        "Python"
+      ],
+      "linguagemPrincipal": "Python",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/fastapi-financas-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T23:04:58Z"
+    },
+    {
+      "nome": "painel-m1000",
+      "descricao": "Dashboard pessoal em React + Tailwind: kanban, pomodoro, habitos com heatmap, biblioteca/emprestimos e financas persistidos localmente",
+      "tecnologias": [
+        "TypeScript",
+        "HTML",
+        "CSS"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/painel-m1000",
+      "urlSite": "https://m100-rose.github.io/painel-m1000/",
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T22:49:11Z"
+    },
+    {
+      "nome": "masmorra-m1000",
+      "descricao": "Roguelike em Canvas + TypeScript: mapa procedural, IA com BFS, chefao, XP, itens e recorde local",
+      "tecnologias": [
+        "TypeScript",
+        "HTML",
+        "CSS"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/masmorra-m1000",
+      "urlSite": "https://m100-rose.github.io/masmorra-m1000/",
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T22:43:04Z"
+    },
+    {
+      "nome": "m1000-api",
+      "descricao": "API REST completa do M-1000: Fastify + SQLite com auth, estoque, tarefas, biblioteca/emprestimos e financas",
+      "tecnologias": [
+        "JavaScript"
+      ],
+      "linguagemPrincipal": "JavaScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/m1000-api",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T22:38:29Z"
+    },
+    {
+      "nome": "java-boletim",
+      "descricao": "Boletim em Java puro (javac, sem Maven/Gradle): CLI interativa e por argumentos com medias, situacao e testes proprios",
+      "tecnologias": [
+        "Java"
+      ],
+      "linguagemPrincipal": "Java",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/java-boletim",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T21:30:07Z"
+    },
+    {
+      "nome": "dotnet-tarefas",
+      "descricao": "Lista de Tarefas em C# + ASP.NET Core Minimal API (.NET 10): CRUD com ConcurrentDictionary, records imutaveis e validacao",
+      "tecnologias": [
+        "C#"
+      ],
+      "linguagemPrincipal": "C#",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/dotnet-tarefas",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T21:29:06Z"
+    },
+    {
+      "nome": "flask-biblioteca",
+      "descricao": "Biblioteca Pessoal em Python + Flask 3 + SQLite (sqlite3): CRUD de livros, leitura/avaliacao e estatisticas, com testes unittest",
+      "tecnologias": [
+        "Python"
+      ],
+      "linguagemPrincipal": "Python",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/flask-biblioteca",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T21:23:53Z"
+    },
+    {
+      "nome": "fastify-estoque",
+      "descricao": "Estoque de Componentes em Node + Fastify 5 + SQLite (node:sqlite): CRUD REST, movimentacao de estoque e login JWT HS256",
+      "tecnologias": [
+        "JavaScript"
+      ],
+      "linguagemPrincipal": "JavaScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/fastify-estoque",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T21:21:13Z"
+    },
+    {
+      "nome": "tailwind-habitos",
+      "descricao": "Hábitos da Semana em React + Tailwind CSS v4 + Vite: grade dos ultimos 7 dias, metas, sequencias e persistencia em localStorage",
+      "tecnologias": [
+        "TypeScript",
+        "HTML",
+        "CSS"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/tailwind-habitos",
+      "urlSite": "https://m100-rose.github.io/tailwind-habitos/",
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T21:19:05Z"
+    },
+    {
+      "nome": "astro-diario",
+      "descricao": "Diario do M-1000 em Astro: blog estatico sobre astronomia, fisica, robotica e musica, com busca e deploy no GitHub Pages",
+      "tecnologias": [
+        "TypeScript",
+        "Astro",
+        "CSS",
+        "JavaScript"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/astro-diario",
+      "urlSite": "https://m100-rose.github.io/astro-diario/",
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T21:16:28Z"
+    },
+    {
+      "nome": "svelte-foco",
+      "descricao": "Foco Pomodoro em Svelte 5 + TypeScript + Vite: timer com pausas configuráveis, tarefas e ciclos em localStorage",
+      "tecnologias": [
+        "Svelte",
+        "TypeScript",
+        "CSS",
+        "HTML",
+        "JavaScript"
+      ],
+      "linguagemPrincipal": "Svelte",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/svelte-foco",
+      "urlSite": "https://m100-rose.github.io/svelte-foco/",
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T21:12:57Z"
+    },
+    {
+      "nome": "vue-receitas",
+      "descricao": "Caderno de Receitas em Vue 3 + TypeScript + Vite: busca sem acento, filtros por categoria/tempo e favoritas em localStorage",
+      "tecnologias": [
+        "TypeScript",
+        "Vue",
+        "CSS",
+        "HTML"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/vue-receitas",
+      "urlSite": "https://m100-rose.github.io/vue-receitas/",
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T21:09:25Z"
+    },
+    {
+      "nome": "sistema-solar",
+      "descricao": "Simulador astronomico: Sistema Solar interativo com ficha dos planetas, galaxias, estrelas, nebulosas e exoplanetas (React + TS + Canvas)",
+      "tecnologias": [
+        "TypeScript",
+        "CSS",
+        "HTML"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/sistema-solar",
+      "urlSite": "https://m100-rose.github.io/sistema-solar/",
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-15T20:19:22Z"
+    },
     {
       "nome": "LITO",
       "descricao": "Drone controlado por gestos com as duas maos (MediaPipe) + firmware ESP32 BLE",
@@ -18,22 +668,6 @@
       "estrelas": 0,
       "forks": 0,
       "atualizadoEm": "2026-12-15T19:28:00Z"
-    },
-    {
-      "nome": "M-1000",
-      "descricao": "Blog pessoal de assuntos academicos",
-      "tecnologias": [
-        "JavaScript",
-        "CSS",
-        "HTML"
-      ],
-      "linguagemPrincipal": "JavaScript",
-      "topicos": [],
-      "urlRepositorio": "https://github.com/M100-ROSE/M-1000",
-      "urlSite": null,
-      "estrelas": 0,
-      "forks": 0,
-      "atualizadoEm": "2026-12-15T17:53:28Z"
     },
     {
       "nome": "simulador-fisica",

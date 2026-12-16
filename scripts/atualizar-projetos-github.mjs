@@ -4,8 +4,11 @@
  *
  * Busca todos os repositórios públicos do usuário na API do GitHub e gera
  * `js/projetos-github.json` (snapshot usado como reserva offline pelo site).
- * Em tempo de navegação, `js/github-projetos.js` refaz essa mesma busca ao
- * vivo; este script serve para validar/atualizar o snapshot sem abrir o site.
+ * Em navegação, `js/github-projetos.js` serve este snapshot primeiro e só
+ * atualiza ao vivo (1 chamada à lista, sem /languages) no máximo 1x/hora por
+ * visitante. Este script é quem traz o snapshot completo (linguagens + site
+ * detectado por repo), por isso roda com GITHUB_TOKEN. Rode após criar/renomear
+ * repositórios: `node scripts/atualizar-projetos-github.mjs`.
  *
  * Para cada repositório ele coleta:
  *   - nome, descrição e datas
@@ -112,6 +115,37 @@ async function detectarSite(repo) {
   return null;
 }
 
+/**
+ * Descrição de reserva: repo sem `description` no GitHub ganha o primeiro
+ * parágrafo do README (sem badges/HTML), para o card nunca nascer vazio.
+ * Só roda na geração do snapshot (com token) — o navegador não faz isso.
+ */
+async function buscarDescricaoDoReadme(repo) {
+  try {
+    const resposta = await fetch(
+      `https://api.github.com/repos/${repo.owner.login}/${repo.name}/readme`,
+      { headers: { ...HEADERS, Accept: 'application/vnd.github.raw+json' } },
+    );
+    if (!resposta.ok) return null;
+    const markdown = await resposta.text();
+    const limpo = markdown
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l && !l.startsWith('#') && !l.startsWith('![') && !l.startsWith('|') && !l.startsWith('<'));
+    const paragrafo = limpo[0] || '';
+    const texto = paragrafo
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/[*_`>#]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return texto ? texto.slice(0, 220) : null;
+  } catch {
+    return null;
+  }
+}
+
 async function montarProjeto(repo) {
   const linguagens = await buscarLinguagens(repo.owner.login, repo.name);
   const tecnologias = Object.entries(linguagens)
@@ -123,7 +157,7 @@ async function montarProjeto(repo) {
 
   return {
     nome: repo.name,
-    descricao: repo.description?.trim() || null,
+    descricao: repo.description?.trim() || (await buscarDescricaoDoReadme(repo)),
     tecnologias,
     linguagemPrincipal: repo.language || tecnologias[0] || null,
     topicos: repo.topics || [],
