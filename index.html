@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="M-1000 — site pessoal de Kaike Guerlinguer: astronomia, matemática, física, química e projetos." />
-  <meta property="og:title" content="M-1000 — Kaike Guerlinguer" />
-  <meta property="og:description" content="Astronomia, matemática, física, química e projetos." />
+  <meta name="description" content="Kaike Guerlinguer — Desenvolvedor full stack e IoT em Ponta Grossa (PR). JavaScript, React, Node.js e Python; projetos com ESP32, OpenCV e MediaPipe." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kaike Guerlinguer | Desenvolvedor full stack e IoT" />
+  <meta property="og:description" content="Full stack e IoT: React, Node.js e Python na web; ESP32, OpenCV e MediaPipe no hardware e na visão computacional." />
+  <meta property="og:image" content="https://m100-rose.github.io/M-1000/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0c0c0c" />
-  <title>M-1000</title>
+  <title>Kaike Guerlinguer | Desenvolvedor full stack e IoT</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23000' stroke='%23ffc61a' stroke-width='4'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +27,9 @@
     <canvas id="galaxy"></canvas>
     <button id="blackhole-hit" aria-label="Entrar no buraco negro"></button>
     <div class="intro-ui">
-      <h1>Bem-vindo</h1>
+      <p class="intro-boas-vindas" aria-hidden="true">Bem-vindo</p>
+      <h1>Kaike Guerlinguer</h1>
+      <p class="intro-profissao">Desenvolvedor full stack e IoT</p>
       <p class="hint">Clique no buraco negro para entrar</p>
     </div>
     <button id="skip-intro">Pular introdução</button>
@@ -89,7 +94,11 @@
               <text class="name-blob__alt" x="0" y="106" font-size="92" font-weight="700">Kaike</text>
             </g>
           </svg>
-          <p class="revela">Kaike Guerlinguer, estudante de Desenvolvimento de Sistemas em Ponta Grossa, Paraná.</p>
+          <p class="revela">Desenvolvedor full stack e IoT — estudante de Desenvolvimento de Sistemas em Ponta Grossa, Paraná.</p>
+          <div class="hero-cta revela">
+            <a class="btn-primario" href="curriculos/kaike-guerlinguer-curriculo-web.pdf" download>Baixar currículo (PDF)</a>
+            <a class="btn-secundario" href="https://www.linkedin.com/in/kaike-guerlinguer-322544323/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
         </div>
         <p class="rolar" aria-hidden="true">role para explorar</p>
       </section>
@@ -98,41 +107,87 @@
         <div class="bloco">
           <h2 class="titulo" data-embaralhar>Sobre</h2>
           <p class="destaque" data-acender>Curso o Ensino Médio integrado ao Técnico em Desenvolvimento de Sistemas no Colégio Estadual Presidente Kennedy.</p>
-          <p class="revela">Tenho domínio de 105 tecnologias listadas no meu README — entre as mais reconhecidas estão HTML, CSS, JavaScript, TypeScript, React, Next.js, Node.js, Python, Java, Git e Docker — além de projetos com ESP32, sensores, OpenCV e MediaPipe.</p>
+          <p class="revela">Trabalho principalmente com JavaScript, React, Node.js e Python, e faço projetos com ESP32, OpenCV e MediaPipe.</p>
+          <div class="tech-groups revela">
+            <p><strong class="rotulo">Domino</strong> <span>JavaScript · React · Node.js · Python · HTML · CSS · Git</span></p>
+            <p><strong class="rotulo">Já usei em projetos</strong> <span>TypeScript · Vite · Tailwind CSS · Next.js · Vue · Svelte · Fastify · SQLite · JWT · C++ e ESP32 · OpenCV · MediaPipe · testes automatizados</span></p>
+            <p><strong class="rotulo">Explorando</strong> <span>Rust · Go · Docker · testes de ponta a ponta</span></p>
+          </div>
+          <p class="revela">Fora da web e do hardware, estudo astronomia e física: mantenho o <a class="link-inline" href="https://m100-rose.github.io/sistema-solar/" target="_blank" rel="noopener">Sistema Solar &amp; Céu Profundo</a> (simulador de órbitas) e o <a class="link-inline" href="https://m100-rose.github.io/simulador-fisica/" target="_blank" rel="noopener">Laboratório de Física</a>.</p>
           <p class="revela">Conclusão em 2028. Busco minha primeira oportunidade profissional em TI.</p>
         </div>
       </section>
 
       <div id="projetos">
-        <section class="cena projeto" data-cena="projeto">
+        <section class="cena projeto" data-cena="projeto" aria-labelledby="destaque-painel">
           <div class="bloco">
-            <p class="indice">01 / 03</p>
-            <h2 class="titulo" data-embaralhar>M-1000</h2>
-            <p class="revela">Este site: um espaço sobre astronomia, matemática, física e química.</p>
+            <p class="indice">01 / 04 — Full stack</p>
+            <h2 class="titulo" id="destaque-painel" data-embaralhar>Painel M-1000</h2>
+            <p class="revela"><strong class="rotulo">Problema.</strong> Tarefas, hábitos, finanças e leitura viviam em apps separados, sem uma visão única do dia.</p>
+            <p class="revela"><strong class="rotulo">Solução.</strong> Um dashboard com seis áreas integradas — kanban, foco/pomodoro, hábitos com heatmap, biblioteca com empréstimos e finanças em centavos — salvo no navegador, com backup em JSON/CSV e regras de negócio testadas, separadas da interface.</p>
+            <ul class="gh-techs revela" aria-label="Tecnologias do Painel M-1000">
+              <li class="gh-tech--principal">React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vite</li><li>Vitest</li>
+            </ul>
+            <nav class="gh-links revela" aria-label="Links do Painel M-1000">
+              <a class="gh-link gh-link--site" href="https://m100-rose.github.io/painel-m1000/" target="_blank" rel="noopener">Demo ↗</a>
+              <a class="gh-link" href="https://github.com/M100-ROSE/painel-m1000" target="_blank" rel="noopener">Código ↗</a>
+            </nav>
           </div>
-          <figure class="revela" data-desenho="orbitas" aria-hidden="true"></figure>
+          <figure class="revela"><img src="assets/demo-painel.gif" width="640" height="480" loading="lazy" alt="Animação do Painel M-1000: cartão se movendo entre as colunas do kanban e gráfico de saldo" /></figure>
         </section>
-        <section class="cena projeto" data-cena="projeto">
+        <section class="cena projeto" data-cena="projeto" aria-labelledby="destaque-esp32">
           <div class="bloco">
-            <p class="indice">02 / 03</p>
-            <h2 class="titulo" data-embaralhar>ESP32 &amp; sensores</h2>
-            <p class="revela">Projetos que unem software e hardware.</p>
+            <p class="indice">02 / 04 — ESP32 / IoT</p>
+            <h2 class="titulo" id="destaque-esp32" data-embaralhar>ESP32 Clima</h2>
+            <p class="revela"><strong class="rotulo">Problema.</strong> A leitura crua de um sensor de temperatura/umidade é ruidosa — e não diz se o ambiente está confortável ou perigoso.</p>
+            <p class="revela"><strong class="rotulo">Solução.</strong> Um núcleo em C++ portátil que filtra as leituras (média móvel, rejeita falhas), calcula sensação térmica e ponto de orvalho e classifica alertas; o mesmo núcleo roda no computador, com testes, e no firmware do ESP32, que acende LED e apita o buzzer em nível crítico.</p>
+            <ul class="gh-techs revela" aria-label="Tecnologias do ESP32 Clima">
+              <li class="gh-tech--principal">C++17</li><li>ESP32</li><li>DHT22</li><li>Arduino</li><li>g++ / host tests</li>
+            </ul>
+            <nav class="gh-links revela" aria-label="Links do ESP32 Clima">
+              <a class="gh-link" href="https://github.com/M100-ROSE/esp32-clima-m1000" target="_blank" rel="noopener">Código ↗</a>
+              <a class="gh-link" href="https://github.com/M100-ROSE/esp32-clima-m1000#firmware-esp32" target="_blank" rel="noopener">Como rodar no ESP32 ↗</a>
+            </nav>
           </div>
-          <figure class="revela" data-desenho="sensor" aria-hidden="true"></figure>
+          <figure class="revela"><img src="assets/demo-esp32.gif" width="640" height="480" loading="lazy" alt="Animação do ESP32 Clima: três séries de leituras do sensor e o resumo com sensação térmica e alerta NORMAL" /></figure>
         </section>
-        <section class="cena projeto" data-cena="projeto">
+        <section class="cena projeto" data-cena="projeto" aria-labelledby="destaque-lito">
           <div class="bloco">
-            <p class="indice">03 / 03</p>
-            <h2 class="titulo" data-embaralhar>Visão computacional</h2>
-            <p class="revela">Projetos com OpenCV e MediaPipe.</p>
+            <p class="indice">03 / 04 — Visão computacional + ESP32</p>
+            <h2 class="titulo" id="destaque-lito" data-embaralhar>LITO</h2>
+            <p class="revela"><strong class="rotulo">Problema.</strong> Como pilotar um drone transformando gestos das mãos em comandos de voo seguros, sem controle físico?</p>
+            <p class="revela"><strong class="rotulo">Solução.</strong> O MediaPipe rastreia as duas mãos na webcam — tudo no navegador, nada sai do PC — e cada combinação de gestos vira um comando numa cena de voo 3D com telemetria. Sem gesto válido, o drone paira e pousa sozinho; com um ESP32 real por Bluetooth (BLE), os comandos vão ao firmware, que ainda bloqueia o movimento perto de obstáculos.</p>
+            <ul class="gh-techs revela" aria-label="Tecnologias do LITO">
+              <li class="gh-tech--principal">MediaPipe Hands</li><li>JavaScript</li><li>Canvas 2D</li><li>Web Bluetooth / BLE</li><li>ESP32 · C++</li>
+            </ul>
+            <nav class="gh-links revela" aria-label="Links do LITO">
+              <a class="gh-link" href="https://github.com/M100-ROSE/LITO" target="_blank" rel="noopener">Código ↗</a>
+              <a class="gh-link" href="https://github.com/M100-ROSE/LITO#como-rodar" target="_blank" rel="noopener">Como rodar ↗</a>
+            </nav>
           </div>
-          <figure class="revela" data-desenho="mao" aria-hidden="true"></figure>
+          <figure class="revela"><img src="assets/demo-lito.gif" width="640" height="480" loading="lazy" alt="Animação do LITO: pontos das duas mãos rastreados pela webcam, o drone no centro e o comando de subida" /></figure>
+        </section>
+        <section class="cena projeto" data-cena="projeto" aria-labelledby="destaque-api">
+          <div class="bloco">
+            <p class="indice">04 / 04 — Back-end</p>
+            <h2 class="titulo" id="destaque-api" data-embaralhar>m1000-api</h2>
+            <p class="revela"><strong class="rotulo">Problema.</strong> Estoque, tarefas, biblioteca e finanças presos em APIs separadas, sem autenticação nem padrão de erros.</p>
+            <p class="revela"><strong class="rotulo">Solução.</strong> Uma única API REST em Node/Fastify + SQLite com cinco domínios integrados, JWT nas rotas protegidas, erros padronizados (400/404/409) e um <em>GET /painel/resumo</em> que agrega tudo numa chamada só.</p>
+            <ul class="gh-techs revela" aria-label="Tecnologias da m1000-api">
+              <li class="gh-tech--principal">Node.js</li><li>Fastify 5</li><li>SQLite</li><li>JWT HS256</li><li>node:test</li>
+            </ul>
+            <nav class="gh-links revela" aria-label="Links da m1000-api">
+              <a class="gh-link" href="https://github.com/M100-ROSE/m1000-api" target="_blank" rel="noopener">Código ↗</a>
+              <a class="gh-link" href="https://github.com/M100-ROSE/m1000-api#como-rodar" target="_blank" rel="noopener">Como rodar ↗</a>
+            </nav>
+          </div>
+          <figure class="revela"><img src="assets/demo-api.gif" width="640" height="480" loading="lazy" alt="Animação do terminal da m1000-api: chamadas aos endpoints e respostas 200, 401 e 409" /></figure>
         </section>
         <section class="cena cena--github" data-cena="projeto" aria-labelledby="github-titulo">
           <div class="bloco">
             <p class="indice">GitHub</p>
             <h2 class="titulo" id="github-titulo" data-embaralhar>Projetos do GitHub</h2>
-            <p class="revela">Todos os meus repositórios públicos, buscados automaticamente do GitHub — cada card traz o projeto, suas tecnologias, a descrição e o link do site quando ele está hospedado.</p>
+            <p class="revela">Além dos 4 destaques acima — fixos nesta página, sem depender da API —, todos os meus outros repositórios públicos, buscados automaticamente do GitHub: cada card traz o projeto, suas tecnologias, a descrição e o link do site quando ele está hospedado.</p>
             <p class="gh-status" data-github-status role="status">Buscando projetos no GitHub…</p>
           </div>
           <div class="gh-grid" data-github-projetos aria-busy="true">
@@ -154,6 +209,11 @@
           <h2 class="titulo" data-embaralhar>Vamos conversar</h2>
           <p class="revela"><a class="email" href="mailto:kaikeguerlinguer@gmail.com">kaikeguerlinguer@gmail.com</a></p>
           <p class="revela"><a href="https://github.com/M100-ROSE" target="_blank" rel="noopener">github.com/M100-ROSE</a></p>
+          <p class="revela"><a href="https://www.linkedin.com/in/kaike-guerlinguer-322544323/" target="_blank" rel="noopener">linkedin.com/in/kaike-guerlinguer-322544323</a></p>
+          <div class="contato-cta revela">
+            <a class="btn-primario" href="curriculos/kaike-guerlinguer-curriculo-web.pdf" download>Baixar currículo — Web (PDF)</a>
+            <a class="btn-secundario" href="curriculos/kaike-guerlinguer-curriculo-iot.pdf" download>Baixar currículo — IoT (PDF)</a>
+          </div>
           <p class="revela">Ponta Grossa — Paraná, Brasil</p>
         </div>
       </section>
