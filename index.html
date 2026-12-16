@@ -126,6 +126,7 @@
             <h2 class="titulo" id="destaque-painel" data-embaralhar>Painel M-1000</h2>
             <p class="revela"><strong class="rotulo">Problema.</strong> Tarefas, hábitos, finanças e leitura viviam em apps separados, sem uma visão única do dia.</p>
             <p class="revela"><strong class="rotulo">Solução.</strong> Um dashboard com seis áreas integradas — kanban, foco/pomodoro, hábitos com heatmap, biblioteca com empréstimos e finanças em centavos — salvo no navegador, com backup em JSON/CSV e regras de negócio testadas, separadas da interface.</p>
+            <p class="revela resultado"><strong class="rotulo">Resultado medido.</strong> 7 testes automatizados (Vitest) cobrindo tarefas, finanças, biblioteca, foco e hábitos — a suíte inteira roda em menos de 1 segundo.</p>
             <ul class="gh-techs revela" aria-label="Tecnologias do Painel M-1000">
               <li class="gh-tech--principal">React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vite</li><li>Vitest</li>
             </ul>
@@ -142,6 +143,7 @@
             <h2 class="titulo" id="destaque-esp32" data-embaralhar>ESP32 Clima</h2>
             <p class="revela"><strong class="rotulo">Problema.</strong> A leitura crua de um sensor de temperatura/umidade é ruidosa — e não diz se o ambiente está confortável ou perigoso.</p>
             <p class="revela"><strong class="rotulo">Solução.</strong> Um núcleo em C++ portátil que filtra as leituras (média móvel, rejeita falhas), calcula sensação térmica e ponto de orvalho e classifica alertas; o mesmo núcleo roda no computador, com testes, e no firmware do ESP32, que acende LED e apita o buzzer em nível crítico.</p>
+            <p class="revela resultado"><strong class="rotulo">Resultado medido.</strong> 19/19 testes do núcleo passam compilando no host (g++), antes de gravar no chip — sensação térmica, orvalho, conforto, alertas e filtro de NaN verificados.</p>
             <ul class="gh-techs revela" aria-label="Tecnologias do ESP32 Clima">
               <li class="gh-tech--principal">C++17</li><li>ESP32</li><li>DHT22</li><li>Arduino</li><li>g++ / host tests</li>
             </ul>
@@ -158,12 +160,13 @@
             <h2 class="titulo" id="destaque-lito" data-embaralhar>LITO</h2>
             <p class="revela"><strong class="rotulo">Problema.</strong> Como pilotar um drone transformando gestos das mãos em comandos de voo seguros, sem controle físico?</p>
             <p class="revela"><strong class="rotulo">Solução.</strong> O MediaPipe rastreia as duas mãos na webcam — tudo no navegador, nada sai do PC — e cada combinação de gestos vira um comando numa cena de voo 3D com telemetria. Sem gesto válido, o drone paira e pousa sozinho; com um ESP32 real por Bluetooth (BLE), os comandos vão ao firmware, que ainda bloqueia o movimento perto de obstáculos.</p>
+            <p class="revela resultado"><strong class="rotulo">Resultado medido.</strong> 21 pontos rastreados por mão, duas mãos ao mesmo tempo — e a demo abaixo mostra a latência (ms/quadro) e o fps <em>medidos no seu aparelho</em>, ao vivo.</p>
             <ul class="gh-techs revela" aria-label="Tecnologias do LITO">
               <li class="gh-tech--principal">MediaPipe Hands</li><li>JavaScript</li><li>Canvas 2D</li><li>Web Bluetooth / BLE</li><li>ESP32 · C++</li>
             </ul>
             <nav class="gh-links revela" aria-label="Links do LITO">
+              <a class="gh-link gh-link--site" href="demo-lito/">Testar em 30s: levante as mãos ↗</a>
               <a class="gh-link" href="https://github.com/M100-ROSE/LITO" target="_blank" rel="noopener">Código ↗</a>
-              <a class="gh-link" href="https://github.com/M100-ROSE/LITO#como-rodar" target="_blank" rel="noopener">Como rodar ↗</a>
             </nav>
           </div>
           <figure class="revela"><img src="assets/demo-lito.gif" width="640" height="480" loading="lazy" alt="Animação do LITO: pontos das duas mãos rastreados pela webcam, o drone no centro e o comando de subida" /></figure>
@@ -174,6 +177,7 @@
             <h2 class="titulo" id="destaque-api" data-embaralhar>m1000-api</h2>
             <p class="revela"><strong class="rotulo">Problema.</strong> Estoque, tarefas, biblioteca e finanças presos em APIs separadas, sem autenticação nem padrão de erros.</p>
             <p class="revela"><strong class="rotulo">Solução.</strong> Uma única API REST em Node/Fastify + SQLite com cinco domínios integrados, JWT nas rotas protegidas, erros padronizados (400/404/409) e um <em>GET /painel/resumo</em> que agrega tudo numa chamada só.</p>
+            <p class="revela resultado"><strong class="rotulo">Resultado medido.</strong> 9 testes em 6 suítes passando (node:test, sem abrir porta); um único <em>GET /painel/resumo</em> substitui as 5 chamadas separadas dos domínios.</p>
             <ul class="gh-techs revela" aria-label="Tecnologias da m1000-api">
               <li class="gh-tech--principal">Node.js</li><li>Fastify 5</li><li>SQLite</li><li>JWT HS256</li><li>node:test</li>
             </ul>
