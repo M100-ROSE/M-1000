@@ -1,10 +1,71 @@
 {
-  "geradoEm": "2026-12-16T02:31:20.723Z",
+  "geradoEm": "2026-12-18T14:13:11.753Z",
   "usuario": "M100-ROSE",
   "projetos": [
     {
-      "nome": "sveltekit-diario-m1000",
-      "descricao": "Portfólio de Kaike Guerlinguer (@M100-ROSE) em SvelteKit: um diário de estudos renderizado no servidor (SSR) com 8 posts sobre astronomia, física, JavaScript, ESP32 e Python. A listagem tem busca por termo e filtro por c",
+      "nome": "django-ocorrencias-m1000",
+      "descricao": "Sistema de zeladoria urbana para registrar e triar ocorrências na cidade (buracos, iluminação, lixo, sinalização). O foco não é CRUD: o valor está em deduplicação por proximidade, SLA por categoria em dias úteis e fluxo ",
+      "tecnologias": [
+        "Python",
+        "HTML"
+      ],
+      "linguagemPrincipal": "Python",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/django-ocorrencias-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T15:55:42Z"
+    },
+    {
+      "nome": "kotlin-ktor-observacoes-m1000",
+      "descricao": "API REST em Kotlin + Ktor que é o diário de bordo (logbook) manual de quem",
+      "tecnologias": [
+        "Kotlin"
+      ],
+      "linguagemPrincipal": "Kotlin",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/kotlin-ktor-observacoes-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T15:21:34Z"
+    },
+    {
+      "nome": "laravel-discos-m1000",
+      "descricao": "Discoteca pessoal em PHP 8.3 + Laravel 11 + SQLite: catálogo de álbuns",
+      "tecnologias": [
+        "PHP",
+        "Blade",
+        "JavaScript",
+        "CSS"
+      ],
+      "linguagemPrincipal": "PHP",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/laravel-discos-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T15:20:59Z"
+    },
+    {
+      "nome": "remix-exoplanetas-m1000",
+      "descricao": "Aplicação web em React Router v7 (framework mode, com SSR) + React 19 + TypeScript + Vite para explorar exoplanetas reais e comparar até três mundos lado a lado.",
+      "tecnologias": [
+        "TypeScript",
+        "CSS"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/remix-exoplanetas-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T15:20:18Z"
+    },
+    {
+      "nome": "sveltekit-constelacoes-m1000",
+      "descricao": "Atlas interativo e renderizado no servidor (SSR) com 10 constelações reais, filtros por",
       "tecnologias": [
         "TypeScript",
         "CSS",
@@ -14,11 +75,88 @@
       ],
       "linguagemPrincipal": "TypeScript",
       "topicos": [],
-      "urlRepositorio": "https://github.com/M100-ROSE/sveltekit-diario-m1000",
+      "urlRepositorio": "https://github.com/M100-ROSE/sveltekit-constelacoes-m1000",
       "urlSite": null,
       "estrelas": 0,
       "forks": 0,
-      "atualizadoEm": "2026-12-16T02:31:18Z"
+      "atualizadoEm": "2026-12-16T15:19:44Z"
+    },
+    {
+      "nome": "rust-axum-leilao-m1000",
+      "descricao": "API de leilões de equipamentos de astronomia do clube M-1000 em Rust + Axum 0.8 + Tokio + Serde — telescópios, lunetas, montagens, câmeras planetárias e acessórios leiloados entre os sócios, com máquina de estados própri",
+      "tecnologias": [
+        "Rust"
+      ],
+      "linguagemPrincipal": "Rust",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/rust-axum-leilao-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T15:19:06Z"
+    },
+    {
+      "nome": "playwright-lua-m1000",
+      "descricao": "Mini-app estático (HTML/CSS/JS puro, sem build) que calcula a fase da",
+      "tecnologias": [
+        "JavaScript",
+        "CSS",
+        "HTML"
+      ],
+      "linguagemPrincipal": "JavaScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/playwright-lua-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T15:18:31Z"
+    },
+    {
+      "nome": "c-astro-cli-m1000",
+      "descricao": "Calculadora astronômica em C11 puro (sem bibliotecas além da standard +",
+      "tecnologias": [
+        "C",
+        "Makefile"
+      ],
+      "linguagemPrincipal": "C",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/c-astro-cli-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T15:16:50Z"
+    },
+    {
+      "nome": "go-gin-encurtador-m1000",
+      "descricao": "Encurtador de URLs em Go 1.22 + Gin 1.10: você cadastra uma URL longa",
+      "tecnologias": [
+        "Go"
+      ],
+      "linguagemPrincipal": "Go",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/go-gin-encurtador-m1000",
+      "urlSite": null,
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T15:16:38Z"
+    },
+    {
+      "nome": "svelte-foco",
+      "descricao": "Foco Pomodoro em Svelte 5 + TypeScript + Vite: timer com pausas configuráveis, tarefas e ciclos em localStorage",
+      "tecnologias": [
+        "TypeScript",
+        "Svelte",
+        "CSS",
+        "HTML",
+        "JavaScript"
+      ],
+      "linguagemPrincipal": "TypeScript",
+      "topicos": [],
+      "urlRepositorio": "https://github.com/M100-ROSE/svelte-foco",
+      "urlSite": "https://m100-rose.github.io/svelte-foco/",
+      "estrelas": 0,
+      "forks": 0,
+      "atualizadoEm": "2026-12-16T03:16:08Z"
     },
     {
       "nome": "M-1000",
@@ -80,22 +218,6 @@
       "atualizadoEm": "2026-12-16T02:31:12Z"
     },
     {
-      "nome": "nuxt-blog-m1000",
-      "descricao": "Blog M-1000 em Nuxt 3 + Vue 3 + TypeScript: SSR, rotas por slug, busca textual, filtro por categoria e SEO por pagina.",
-      "tecnologias": [
-        "TypeScript",
-        "Vue",
-        "CSS"
-      ],
-      "linguagemPrincipal": "TypeScript",
-      "topicos": [],
-      "urlRepositorio": "https://github.com/M100-ROSE/nuxt-blog-m1000",
-      "urlSite": null,
-      "estrelas": 0,
-      "forks": 0,
-      "atualizadoEm": "2026-12-16T02:31:11Z"
-    },
-    {
       "nome": "spring-boot-escola-m1000",
       "descricao": "API REST de biblioteca escolar com Spring Boot, Spring Data JPA, Bean Validation e testes com MockMvc.",
       "tecnologias": [
@@ -110,33 +232,20 @@
       "atualizadoEm": "2026-12-16T02:31:11Z"
     },
     {
-      "nome": "c-estoque-m1000",
-      "descricao": "CLI de estoque de componentes eletronicos em C11 puro (stdlib, gcc): regras isoladas, persistencia em texto e precos sempre em centavos inteiros.",
+      "nome": "nuxt-blog-m1000",
+      "descricao": "Blog M-1000 em Nuxt 3 + Vue 3 + TypeScript: SSR, rotas por slug, busca textual, filtro por categoria e SEO por pagina.",
       "tecnologias": [
-        "C",
-        "Makefile"
+        "TypeScript",
+        "Vue",
+        "CSS"
       ],
-      "linguagemPrincipal": "C",
+      "linguagemPrincipal": "TypeScript",
       "topicos": [],
-      "urlRepositorio": "https://github.com/M100-ROSE/c-estoque-m1000",
+      "urlRepositorio": "https://github.com/M100-ROSE/nuxt-blog-m1000",
       "urlSite": null,
       "estrelas": 0,
       "forks": 0,
-      "atualizadoEm": "2026-12-16T02:31:10Z"
-    },
-    {
-      "nome": "go-gin-estoque-m1000",
-      "descricao": "API REST de estoque de componentes eletronicos em Go + Gin: cadastro, movimentacao com protecao contra saldo negativo, CSV e resumo agregado, persistencia em JSON.",
-      "tecnologias": [
-        "Go"
-      ],
-      "linguagemPrincipal": "Go",
-      "topicos": [],
-      "urlRepositorio": "https://github.com/M100-ROSE/go-gin-estoque-m1000",
-      "urlSite": null,
-      "estrelas": 0,
-      "forks": 0,
-      "atualizadoEm": "2026-12-16T02:31:09Z"
+      "atualizadoEm": "2026-12-16T02:31:11Z"
     },
     {
       "nome": "grpc-orbita-m1000",
@@ -600,24 +709,6 @@
       "estrelas": 0,
       "forks": 0,
       "atualizadoEm": "2026-12-15T21:16:28Z"
-    },
-    {
-      "nome": "svelte-foco",
-      "descricao": "Foco Pomodoro em Svelte 5 + TypeScript + Vite: timer com pausas configuráveis, tarefas e ciclos em localStorage",
-      "tecnologias": [
-        "Svelte",
-        "TypeScript",
-        "CSS",
-        "HTML",
-        "JavaScript"
-      ],
-      "linguagemPrincipal": "Svelte",
-      "topicos": [],
-      "urlRepositorio": "https://github.com/M100-ROSE/svelte-foco",
-      "urlSite": "https://m100-rose.github.io/svelte-foco/",
-      "estrelas": 0,
-      "forks": 0,
-      "atualizadoEm": "2026-12-15T21:12:57Z"
     },
     {
       "nome": "vue-receitas",

@@ -17,12 +17,14 @@
  *   3. cache em localStorage (TTL de 1h) como reserva offline;
  *   4. mensagem de erro com botão "Tentar novamente" só se nada acima existir.
  *
- * Curadoria: os cards são separados em "Produtos e apps" e "Estudos por
- * stack" (um CRUD por linguagem/framework).
- *   - data-github-paginado="6" na home: acervo COMPLETO, ordenado com
- *     produtos primeiro, em lotes de 6 com botão "Ver mais" (a busca expande
- *     tudo para filtrar e volta aos lotes quando é limpa);
- *   - sem o atributo (projetos.html): tudo de uma vez, em duas prateleiras.
+ * Curadoria: os cards seguem a mesma ordem do perfil do GitHub (README do
+ * repositório M-100-ROSE), do mais complexo e interessante ao mais simples
+ * (lista ORDEM_CURADORIA).
+ *   - data-github-paginado="6" na home: acervo COMPLETO nessa ordem, em
+ *     lotes de 6 com botão "Ver mais" (a busca expande tudo para filtrar e
+ *     volta aos lotes quando é limpa);
+ *   - sem o atributo (projetos.html): tudo de uma vez, nas três prateleiras
+ *     (carros-chefe, aplicações/estudos diferenciados e estudos por stack).
  *
  * Uso no HTML:
  *   <div class="gh-grid" data-github-projetos data-github-paginado="6">…</div>
@@ -269,24 +271,59 @@
     cards.forEach((c) => observadorCards.observe(c));
   }
 
-  /* Curadoria: o que é produto (app completo, com demo) e o que é estudo de
-     stack (um CRUD por linguagem/framework). Repo novo fora da lista cai em
-     "produtos" até ser classificado aqui — melhor evidenciar do que esconder. */
-  const ESTUDOS_POR_STACK = new Set([
-    'bun-api-m1000', 'c-estoque-m1000', 'dart-api-m1000', 'deno-api-m1000',
-    'django-escola-m1000', 'dotnet-tarefas', 'express-tarefas-m1000',
-    'fastapi-financas-m1000', 'fastify-estoque', 'flask-biblioteca',
-    'go-api-m1000', 'go-fiber-clube-m1000', 'go-gin-estoque-m1000',
-    'java-boletim', 'koa-laboratorio-m1000', 'kotlin-gradle-m1000',
-    'lua-cli-m1000', 'maven-java-m1000', 'nest-projetos-api',
-    'nuxt-blog-m1000', 'php-api-m1000', 'ruby-api-m1000', 'rust-cli-m1000',
-    'spring-boot-escola-m1000', 'swift-cli-m1000',
-    'sveltekit-diario-m1000', 'grpc-orbita-m1000',
-  ]);
-  // os 4 destaques fixos da home: fora da grade da home, dentro em Projetos
-  const DESTAQUES = new Set(['painel-m1000', 'esp32-clima-m1000', 'lito', 'm1000-api']);
+  /* Curadoria: mesma ordem do perfil do GitHub (README de M100-ROSE), do mais
+     complexo e interessante ao mais simples. Os nomes ficam em minúsculas
+     porque a comparação é feita com p.nome.toLowerCase(). Repo novo fora da
+     lista não some: entra no fim, em "Outros projetos". */
+  const NIVEIS = [
+    {
+      id: 'destaques',
+      titulo: 'Carros-chefe',
+      nomes: [
+        'lito', 'painel-m1000', 'sistema-solar', 'm1000-api',
+        'esp32-clima-m1000', 'simulador-fisica', 'visao-forma-m1000',
+        'tempo-real-m1000',
+      ],
+    },
+    {
+      id: 'diferenciados',
+      titulo: 'Aplicações completas e estudos diferenciados',
+      nomes: [
+        'masmorra-m1000', 'vagas15', 'docker-pilha-m1000', 'next-loja-m1000',
+        'angular-orcamentos-m1000', 'flutter-app-m1000', 'nest-projetos-api',
+        'remix-exoplanetas-m1000', 'sveltekit-constelacoes-m1000',
+        'django-ocorrencias-m1000', 'laravel-discos-m1000',
+        'rust-axum-leilao-m1000', 'kotlin-ktor-observacoes-m1000',
+        'go-gin-encurtador-m1000', 'grpc-orbita-m1000', 'playwright-lua-m1000',
+        'c-astro-cli-m1000', 'nuxt-blog-m1000', 'astro-diario', 'm-1000',
+      ],
+    },
+    {
+      id: 'estudos',
+      titulo: 'Estudos por stack (CRUDs e CLIs)',
+      nomes: [
+        'vue-receitas', 'svelte-foco', 'tailwind-habitos',
+        'fastify-estoque', 'express-tarefas-m1000', 'koa-laboratorio-m1000',
+        'bun-api-m1000', 'deno-api-m1000',
+        'django-escola-m1000', 'fastapi-financas-m1000', 'flask-biblioteca',
+        'spring-boot-escola-m1000', 'maven-java-m1000', 'kotlin-gradle-m1000',
+        'java-boletim',
+        'go-api-m1000', 'go-fiber-clube-m1000',
+        'rust-cli-m1000',
+        'php-api-m1000', 'ruby-api-m1000', 'dotnet-tarefas',
+        'dart-api-m1000', 'swift-cli-m1000', 'lua-cli-m1000',
+      ],
+    },
+  ];
+  const ORDEM_CURADORIA = NIVEIS.flatMap((nivel) => nivel.nomes);
+  const POSICAO_CURADORIA = new Map(ORDEM_CURADORIA.map((nome, i) => [nome, i]));
+  const NIVEL_DO_PROJETO = new Map();
+  for (const nivel of NIVEIS) {
+    for (const nome of nivel.nomes) NIVEL_DO_PROJETO.set(nome, nivel.id);
+  }
 
-  const ehEstudo = (p) => ESTUDOS_POR_STACK.has(p.nome.toLowerCase());
+  const nivelDoProjeto = (p) => NIVEL_DO_PROJETO.get(p.nome.toLowerCase()) || null;
+  const ehEstudo = (p) => nivelDoProjeto(p) === 'estudos';
 
   /** Lote por vez na grade paginada (0 = tudo de uma vez, em prateleiras). */
   const porVez = (container) => Number(container.getAttribute('data-github-paginado')) || 0;
@@ -294,9 +331,10 @@
   const controlePaginacao = (container) =>
     [...container.children].find((n) => n.classList.contains('gh-paginacao'));
 
-  // produtos primeiro; os estudos por stack vêm depois
+  // do mais complexo e interessante ao mais simples; desconhecidos vão para o fim
   function ordenarCuradoria(projetos) {
-    return [...projetos.filter((p) => !ehEstudo(p)), ...projetos.filter(ehEstudo)];
+    const posicao = (p) => POSICAO_CURADORIA.get(p.nome.toLowerCase()) ?? ORDEM_CURADORIA.length;
+    return [...projetos].sort((a, b) => posicao(a) - posicao(b));
   }
 
   function textoStatus(projetos, origem) {
@@ -372,7 +410,7 @@
     // lista completa da grade (usada pela contagem ao limpar a busca)
     container._todos = projetos;
 
-    // home: acervo completo em lotes (produtos primeiro, estudos depois)
+    // home: acervo completo em lotes, na ordem do perfil (mais complexo primeiro)
     if (porVez(container)) {
       container.classList.add('gh-grid');
       container._todos = ordenarCuradoria(projetos);
@@ -381,7 +419,7 @@
       return;
     }
 
-    // projetos.html: tudo de uma vez, em duas prateleiras
+    // projetos.html: tudo de uma vez, nas três prateleiras da curadoria
     container.classList.remove('gh-grid');
     const montarGrupo = (titulo, itens) => {
       if (!itens.length) return;
@@ -392,8 +430,12 @@
       grupo.appendChild(grade);
       container.appendChild(grupo);
     };
-    montarGrupo('Produtos e apps', projetos.filter((p) => !ehEstudo(p)));
-    montarGrupo('Estudos por stack', projetos.filter(ehEstudo));
+    const ordenados = ordenarCuradoria(projetos);
+    for (const nivel of NIVEIS) {
+      montarGrupo(nivel.titulo, ordenados.filter((p) => nivelDoProjeto(p) === nivel.id));
+    }
+    // repositórios novos que ainda não estão na curadoria continuam visíveis
+    montarGrupo('Outros projetos', ordenados.filter((p) => !nivelDoProjeto(p)));
     observarCards(container);
   }
 

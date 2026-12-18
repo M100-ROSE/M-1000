@@ -146,43 +146,9 @@
       </section>
 
       <div id="projetos">
-        <section class="cena projeto" data-cena="projeto" aria-labelledby="destaque-painel">
-          <div class="bloco">
-            <p class="indice">01 / 04 — Full stack</p>
-            <h2 class="titulo" id="destaque-painel" data-embaralhar>Painel M-1000</h2>
-            <p class="revela"><strong class="rotulo">Problema.</strong> Tarefas, hábitos, finanças e leitura viviam em apps separados, sem uma visão única do dia.</p>
-            <p class="revela"><strong class="rotulo">Solução.</strong> Um dashboard com seis áreas integradas — kanban, foco/pomodoro, hábitos com heatmap, biblioteca com empréstimos e finanças em centavos — salvo no navegador, com backup em JSON/CSV e regras de negócio testadas, separadas da interface.</p>
-            <p class="revela resultado"><strong class="rotulo">Resultado medido.</strong> 7 testes automatizados (Vitest) cobrindo tarefas, finanças, biblioteca, foco e hábitos — a suíte inteira roda em menos de 1 segundo.</p>
-            <ul class="gh-techs revela" aria-label="Tecnologias do Painel M-1000">
-              <li class="gh-tech--principal">React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vite</li><li>Vitest</li>
-            </ul>
-            <nav class="gh-links revela" aria-label="Links do Painel M-1000">
-              <a class="gh-link gh-link--site" href="https://m100-rose.github.io/painel-m1000/" target="_blank" rel="noopener">Demo ↗</a>
-              <a class="gh-link" href="https://github.com/M100-ROSE/painel-m1000" target="_blank" rel="noopener">Código ↗</a>
-            </nav>
-          </div>
-          <figure class="revela"><img src="assets/demo-painel.gif" width="640" height="480" loading="lazy" alt="Animação do Painel M-1000: cartão se movendo entre as colunas do kanban e gráfico de saldo" /></figure>
-        </section>
-        <section class="cena projeto" data-cena="projeto" aria-labelledby="destaque-esp32">
-          <div class="bloco">
-            <p class="indice">02 / 04 — ESP32 / IoT</p>
-            <h2 class="titulo" id="destaque-esp32" data-embaralhar>ESP32 Clima</h2>
-            <p class="revela"><strong class="rotulo">Problema.</strong> A leitura crua de um sensor de temperatura/umidade é ruidosa — e não diz se o ambiente está confortável ou perigoso.</p>
-            <p class="revela"><strong class="rotulo">Solução.</strong> Um núcleo em C++ portátil que filtra as leituras (média móvel, rejeita falhas), calcula sensação térmica e ponto de orvalho e classifica alertas; o mesmo núcleo roda no computador, com testes, e no firmware do ESP32, que acende LED e apita o buzzer em nível crítico.</p>
-            <p class="revela resultado"><strong class="rotulo">Resultado medido.</strong> 19/19 testes do núcleo passam compilando no host (g++), antes de gravar no chip — sensação térmica, orvalho, conforto, alertas e filtro de NaN verificados.</p>
-            <ul class="gh-techs revela" aria-label="Tecnologias do ESP32 Clima">
-              <li class="gh-tech--principal">C++17</li><li>ESP32</li><li>DHT22</li><li>Arduino</li><li>g++ / host tests</li>
-            </ul>
-            <nav class="gh-links revela" aria-label="Links do ESP32 Clima">
-              <a class="gh-link" href="https://github.com/M100-ROSE/esp32-clima-m1000" target="_blank" rel="noopener">Código ↗</a>
-              <a class="gh-link" href="https://github.com/M100-ROSE/esp32-clima-m1000#firmware-esp32" target="_blank" rel="noopener">Como rodar no ESP32 ↗</a>
-            </nav>
-          </div>
-          <figure class="revela"><img src="assets/demo-esp32.gif" width="640" height="480" loading="lazy" alt="Animação do ESP32 Clima: três séries de leituras do sensor e o resumo com sensação térmica e alerta NORMAL" /></figure>
-        </section>
         <section class="cena projeto" data-cena="projeto" aria-labelledby="destaque-lito">
           <div class="bloco">
-            <p class="indice">03 / 04 — Visão computacional + ESP32</p>
+            <p class="indice">01 / 04 — Visão computacional + ESP32</p>
             <h2 class="titulo" id="destaque-lito" data-embaralhar>LITO</h2>
             <p class="revela"><strong class="rotulo">Problema.</strong> Como pilotar um drone transformando gestos das mãos em comandos de voo seguros, sem controle físico?</p>
             <p class="revela"><strong class="rotulo">Solução.</strong> O MediaPipe rastreia as duas mãos na webcam — tudo no navegador, nada sai do PC — e cada combinação de gestos vira um comando numa cena de voo 3D com telemetria. Sem gesto válido, o drone paira e pousa sozinho; com um ESP32 real por Bluetooth (BLE), os comandos vão ao firmware, que ainda bloqueia o movimento perto de obstáculos.</p>
@@ -197,9 +163,26 @@
           </div>
           <figure class="revela"><img src="assets/demo-lito.gif" width="640" height="480" loading="lazy" alt="Animação do LITO: pontos das duas mãos rastreados pela webcam, o drone no centro e o comando de subida" /></figure>
         </section>
+        <section class="cena projeto" data-cena="projeto" aria-labelledby="destaque-painel">
+          <div class="bloco">
+            <p class="indice">02 / 04 — Full stack</p>
+            <h2 class="titulo" id="destaque-painel" data-embaralhar>Painel M-1000</h2>
+            <p class="revela"><strong class="rotulo">Problema.</strong> Tarefas, hábitos, finanças e leitura viviam em apps separados, sem uma visão única do dia.</p>
+            <p class="revela"><strong class="rotulo">Solução.</strong> Um dashboard com seis áreas integradas — kanban, foco/pomodoro, hábitos com heatmap, biblioteca com empréstimos e finanças em centavos — salvo no navegador, com backup em JSON/CSV e regras de negócio testadas, separadas da interface.</p>
+            <p class="revela resultado"><strong class="rotulo">Resultado medido.</strong> 7 testes automatizados (Vitest) cobrindo tarefas, finanças, biblioteca, foco e hábitos — a suíte inteira roda em menos de 1 segundo.</p>
+            <ul class="gh-techs revela" aria-label="Tecnologias do Painel M-1000">
+              <li class="gh-tech--principal">React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>Vite</li><li>Vitest</li>
+            </ul>
+            <nav class="gh-links revela" aria-label="Links do Painel M-1000">
+              <a class="gh-link gh-link--site" href="https://m100-rose.github.io/painel-m1000/" target="_blank" rel="noopener">Demo ↗</a>
+              <a class="gh-link" href="https://github.com/M100-ROSE/painel-m1000" target="_blank" rel="noopener">Código ↗</a>
+            </nav>
+          </div>
+          <figure class="revela"><img src="assets/demo-painel.gif" width="640" height="480" loading="lazy" alt="Animação do Painel M-1000: cartão se movendo entre as colunas do kanban e gráfico de saldo" /></figure>
+        </section>
         <section class="cena projeto" data-cena="projeto" aria-labelledby="destaque-api">
           <div class="bloco">
-            <p class="indice">04 / 04 — Back-end</p>
+            <p class="indice">03 / 04 — Back-end</p>
             <h2 class="titulo" id="destaque-api" data-embaralhar>m1000-api</h2>
             <p class="revela"><strong class="rotulo">Problema.</strong> Estoque, tarefas, biblioteca e finanças presos em APIs separadas, sem autenticação nem padrão de erros.</p>
             <p class="revela"><strong class="rotulo">Solução.</strong> Uma única API REST em Node/Fastify + SQLite com cinco domínios integrados, JWT nas rotas protegidas, erros padronizados (400/404/409) e um <em>GET /painel/resumo</em> que agrega tudo numa chamada só.</p>
@@ -214,11 +197,28 @@
           </div>
           <figure class="revela"><img src="assets/demo-api.gif" width="640" height="480" loading="lazy" alt="Animação do terminal da m1000-api: chamadas aos endpoints e respostas 200, 401 e 409" /></figure>
         </section>
+        <section class="cena projeto" data-cena="projeto" aria-labelledby="destaque-esp32">
+          <div class="bloco">
+            <p class="indice">04 / 04 — ESP32 / IoT</p>
+            <h2 class="titulo" id="destaque-esp32" data-embaralhar>ESP32 Clima</h2>
+            <p class="revela"><strong class="rotulo">Problema.</strong> A leitura crua de um sensor de temperatura/umidade é ruidosa — e não diz se o ambiente está confortável ou perigoso.</p>
+            <p class="revela"><strong class="rotulo">Solução.</strong> Um núcleo em C++ portátil que filtra as leituras (média móvel, rejeita falhas), calcula sensação térmica e ponto de orvalho e classifica alertas; o mesmo núcleo roda no computador, com testes, e no firmware do ESP32, que acende LED e apita o buzzer em nível crítico.</p>
+            <p class="revela resultado"><strong class="rotulo">Resultado medido.</strong> 19/19 testes do núcleo passam compilando no host (g++), antes de gravar no chip — sensação térmica, orvalho, conforto, alertas e filtro de NaN verificados.</p>
+            <ul class="gh-techs revela" aria-label="Tecnologias do ESP32 Clima">
+              <li class="gh-tech--principal">C++17</li><li>ESP32</li><li>DHT22</li><li>Arduino</li><li>g++ / host tests</li>
+            </ul>
+            <nav class="gh-links revela" aria-label="Links do ESP32 Clima">
+              <a class="gh-link" href="https://github.com/M100-ROSE/esp32-clima-m1000" target="_blank" rel="noopener">Código ↗</a>
+              <a class="gh-link" href="https://github.com/M100-ROSE/esp32-clima-m1000#firmware-esp32" target="_blank" rel="noopener">Como rodar no ESP32 ↗</a>
+            </nav>
+          </div>
+          <figure class="revela"><img src="assets/demo-esp32.gif" width="640" height="480" loading="lazy" alt="Animação do ESP32 Clima: três séries de leituras do sensor e o resumo com sensação térmica e alerta NORMAL" /></figure>
+        </section>
         <section class="cena cena--github" data-cena="projeto" aria-labelledby="github-titulo">
           <div class="bloco">
             <p class="indice">GitHub</p>
             <h2 class="titulo" id="github-titulo" data-embaralhar>Projetos do GitHub</h2>
-            <p class="revela">Além dos 4 destaques acima — fixos nesta página, sem depender da API —, aqui estão todos os meus repositórios públicos, buscados automaticamente do GitHub: produtos e apps primeiro, depois os estudos por stack (um CRUD por linguagem ou framework). Cada card traz o projeto, suas tecnologias, a descrição e o link do site quando hospedado. A grade abre 6 por vez; a <a class="link-inline" href="projetos.html">página de Projetos</a> lista tudo com busca.</p>
+            <p class="revela">Além dos 4 destaques acima - fixos nesta página, sem depender da API -, aqui estão todos os meus repositórios públicos, buscados automaticamente do GitHub e organizados do mais complexo e interessante ao mais simples, na mesma ordem do meu perfil: carros-chefe primeiro, depois aplicações completas e estudos diferenciados e, por fim, os estudos por stack (um CRUD/CLI por linguagem ou framework). Cada card traz o projeto, suas tecnologias, a descrição e o link do site quando hospedado. A grade abre 6 por vez; a <a class="link-inline" href="projetos.html">página de Projetos</a> lista tudo com busca.</p>
             <p class="gh-status" data-github-status role="status">Carregando projetos…</p>
           </div>
           <div class="gh-grid" data-github-projetos data-github-paginado="6" aria-busy="true">
